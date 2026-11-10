@@ -327,7 +327,7 @@
         Rah.
       </p>
       <div class="links">
-        <a class="btn primary" href="mailto:consult.rah.ny@gmail.com">Email me</a>
+        <a class="btn primary" href="mailto:consultrah@duck.com">Email me</a>
         <a class="btn" href="https://github.com/rahmcrae" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/ramcrae/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -337,7 +337,7 @@
       <div class="side-label">📇 Contact</div>
       <dl class="contact-list">
         <dt>📧 Email</dt>
-        <dd><a href="mailto:consult.rah.ny@gmail.com">consult.rah.ny@gmail.com</a></dd>
+        <dd><a href="mailto:consultrah@duck.com">consultrah@duck.com</a></dd>
         <dt>🐙 GitHub</dt>
         <dd><a href="https://github.com/rahmcrae" target="_blank" rel="noopener">github.com/rahmcrae</a></dd>
         <dt>💼 LinkedIn</dt>
@@ -550,12 +550,12 @@
   const copyBtn = document.getElementById('copyEmailBtn');
   copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('consult.rah.ny@gmail.com');
+      await navigator.clipboard.writeText('consultrah@duck.com');
       const original = copyBtn.textContent;
       copyBtn.textContent = 'Copied!';
       setTimeout(() => { copyBtn.textContent = original; }, 1500);
     } catch (e) {
-      window.location.href = 'mailto:consult.rah.ny@gmail.com';
+      window.location.href = 'mailto:consultrah@duck.com';
     }
   });
 </script>
