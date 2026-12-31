@@ -31,6 +31,9 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "assets" / "logo.svg").write_text("<svg/>")
     (tmp_path / "index.html").write_text(page('<a href="#top">x</a><div id="top"></div><img src="/assets/logo.svg" alt="Logo"/>'))
     (tmp_path / "404.html").write_text("<html><head><title>Not found</title></head><body><a href='/'>Home</a></body></html>")
+    for sub, up in (("lab", "../"), ("blog", "../"), ("blog/one-source-of-truth", "../../")):
+        (tmp_path / sub).mkdir(parents=True, exist_ok=True)
+        (tmp_path / sub / "index.html").write_text(page(f'<a href="{up}">Home</a><img src="{up}assets/logo.svg" alt="Logo">'))
     return tmp_path
 
 
@@ -59,9 +62,29 @@ def test_broken_fragment_missing_file_and_alt(site: Path) -> None:
     (site / "index.html").write_text(page(body))
     problems = check_site.run(site)
     assert "index.html: link to #nowhere has no matching id" in problems
-    assert "index.html: local file not found: assets/missing.png" in problems
+    assert "index.html: local file not found: /assets/missing.png" in problems
     assert "index.html: image has no alt text: /assets/missing.png?v=1" in problems
     assert len(problems) == 3
+
+
+def test_subfolder_pages_resolve_paths_from_their_own_folder(site: Path) -> None:
+    body = (
+        '<a href="../blog/">ok</a><a href="../">home</a><img src="/assets/logo.svg" alt="ok">'
+        '<a href="../assets/logo.svg#x">ok</a>'
+        '<img src="assets/logo.svg" alt="wrong folder"><a href="../nowhere/">missing folder</a>'
+    )
+    (site / "lab" / "index.html").write_text(page(body))
+    problems = check_site.run(site)
+    assert problems == [
+        "lab/index.html: local file not found: assets/logo.svg",
+        "lab/index.html: local file not found: ../nowhere/",
+    ]
+
+
+def test_folder_link_without_trailing_slash_needs_index(site: Path) -> None:
+    (site / "drafts").mkdir()
+    (site / "index.html").write_text(page('<a href="lab">ok</a><a href="drafts">no index</a>'))
+    assert check_site.run(site) == ["index.html: local file not found: drafts"]
 
 
 def test_missing_head_tags(site: Path) -> None:
