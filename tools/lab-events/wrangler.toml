@@ -1,0 +1,8 @@
+# Cloudflare Worker for anonymous Beat Lab usage counts. See SETUP.md.
+name = "consult-rah-lab-events"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[analytics_engine_datasets]]
+binding = "LAB_EVENTS"
+dataset = "consult_rah_lab_events"

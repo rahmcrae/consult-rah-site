@@ -6,6 +6,7 @@
 <title>The Lab · Consult Rah</title>
 <meta name="description" content="Creative technology projects by Rah A. McRae, starting with Beat Lab, a drum machine that runs in your browser. The playful side of Consult Rah.">
 <meta name="theme-color" content="#12141a">
+<meta name="lab-events" content="">
 <meta name="author" content="Rah A. McRae">
 <link rel="canonical" href="https://consult-rah.com/lab/">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -121,7 +122,7 @@
 
 <footer class="site-footer">
   <div class="inner">
-    <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Beat Lab clips you choose to send go to Rah and are only shown after review. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
+    <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Beat Lab clips you choose to send go to Rah and are only shown after review. The Lab also counts which sounds and controls get used, anonymously and without cookies. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
     <ul>
       <li><a href="../">Home</a></li>
       <li><a href="./">Lab</a></li>
@@ -178,6 +179,7 @@
     osc.start(t); osc.stop(t + kp.length + 0.05);
     document.getElementById('noteName').textContent = NAMES[i] + kp.octave;
     document.getElementById('noteHz').textContent = `${Math.round(f)} Hz`;
+    window.dispatchEvent(new CustomEvent('lab:key', { detail: { note: NAMES[i] + kp.octave } }));
     btn.classList.add('hit');
     setTimeout(() => btn.classList.remove('hit'), 140);
   };
@@ -195,6 +197,15 @@
 }
 </script>
 
+<script type="module">
+  // Anonymous usage counting: off until the meta tag above holds the Worker address, and never for
+  // browsers that ask not to be tracked. See tools/lab-events/SETUP.md.
+  const url = document.querySelector('meta[name="lab-events"]')?.content.trim();
+  const nav = navigator;
+  if (url && !(nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.doNotTrack === "yes")) {
+    import("../lab/studio/events.js").then((m) => m.start(url, "lab")).catch(() => {});
+  }
+</script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5feac14b8f014d3696b04e6bf5e19484"}'></script>
 <!-- End Cloudflare Web Analytics -->
