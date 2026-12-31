@@ -22,5 +22,11 @@ jobs:
         with:
           files: ./coverage.xml
 
+      # Beat Lab studio and the Apps Script inbox (plain JS, no dependencies).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/js/*.test.mjs
+
       # Fails while any placeholder (price, booking link) is still on the page.
       - run: uv run python -m scripts.check_site
