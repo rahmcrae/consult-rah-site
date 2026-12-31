@@ -31,6 +31,7 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "assets" / "logo.svg").write_text("<svg/>")
     (tmp_path / "index.html").write_text(page('<a href="#top">x</a><div id="top"></div><img src="/assets/logo.svg" alt="Logo"/>'))
     (tmp_path / "404.html").write_text("<html><head><title>Not found</title></head><body><a href='/'>Home</a></body></html>")
+    (tmp_path / "drum-machine.html").write_text("<html><head><title>Beat Lab</title></head><body><a href='/'>Consult Rah</a></body></html>")
     return tmp_path
 
 
