@@ -2,7 +2,7 @@
 
 Run before merging to main (CI runs it too):
 
-    uv run python scripts/check_site.py            # checks index.html and 404.html
+    uv run python scripts/check_site.py            # checks index.html, 404.html and drum-machine.html
 
 It fails (exit code 1) and lists every problem when:
 - a placeholder is still on a page: any element with a ``data-todo`` attribute,
@@ -159,7 +159,7 @@ def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> lis
     return problems
 
 
-PAGES = (("index.html", True), ("404.html", False))
+PAGES = (("index.html", True), ("404.html", False), ("drum-machine.html", False))
 
 
 def run(repo_root: Path) -> list[str]:

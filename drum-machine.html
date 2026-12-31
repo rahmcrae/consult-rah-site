@@ -77,10 +77,10 @@
   .secondary-button:hover { border-color:#77786a; color:var(--text); }
   .grid-wrap { padding:19px 24px 21px; }
   .bar-labels { display:grid; grid-template-columns:122px repeat(16,minmax(18px,1fr)); gap:7px; margin-bottom:11px; }
-  .bar-labels span { grid-column:span 4; color:#77776c; font:9px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+  .bar-labels span { grid-column:span 4; color:var(--muted); font:9px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
   .bar-labels span:first-child { grid-column:1; }
   .step-numbers { display:grid; grid-template-columns:122px repeat(16,minmax(18px,1fr)); gap:7px; margin-bottom:8px; }
-  .step-numbers span { text-align:center; color:#727267; font:9px var(--mono); }
+  .step-numbers span { text-align:center; color:var(--muted); font:9px var(--mono); }
   .step-numbers span:nth-child(4n + 2) { color:var(--lime); }
   .track { display:grid; grid-template-columns:122px repeat(16,minmax(18px,1fr)); gap:7px; align-items:center; margin:0 0 8px; }
   .track:last-child { margin-bottom:0; }
@@ -88,7 +88,7 @@
   .track-icon { display:grid; width:27px; height:27px; place-items:center; border:1px solid var(--line); border-radius:6px; color:var(--muted); font:10px var(--mono); }
   .track-label { overflow:hidden; color:#d5d4c9; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
   .step {
-    position:relative; height:34px; padding:0; border:1px solid #35362e; border-radius:5px;
+    position:relative; height:34px; padding:0; border:1px solid #74756a; border-radius:5px;
     background:#24251f; cursor:pointer; transition:background .1s, border-color .1s, transform .1s;
   }
   .step:hover { border-color:#858676; transform:translateY(-1px); }
@@ -101,9 +101,9 @@
   .step.is-muted { opacity:.35; }
   .step.is-on.is-muted { background:#7e8d50; border-color:#7e8d50; }
   .lower-bar { display:flex; align-items:center; gap:10px; padding:15px 24px; border-top:1px solid var(--line); background:#161713; }
-  .lower-bar .hint { margin-right:auto; color:#838378; font:10px var(--mono); }
+  .lower-bar .hint { margin-right:auto; color:var(--muted); font:10px var(--mono); }
   .lower-bar kbd { padding:3px 6px; border:1px solid #45463c; border-radius:4px; color:#c8c8bc; font:10px var(--mono); }
-  .footer { display:flex; justify-content:space-between; gap:20px; margin-top:17px; color:#727267; font:10px var(--mono); }
+  .footer { display:flex; justify-content:space-between; gap:20px; margin-top:17px; color:var(--muted); font:10px var(--mono); }
   .footer span:last-child { text-align:right; }
   @media (max-width:760px) {
     .shell { padding:22px 18px 30px; }
@@ -127,7 +127,7 @@
 <main class="shell">
   <header class="topline">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Beat Lab</div>
-    <a href="./" aria-label="Back to Consult Rah">← Consult Rah</a>
+    <a href="/" aria-label="Back to Consult Rah">← Consult Rah</a>
   </header>
 
   <section class="intro" aria-labelledby="page-title">
@@ -402,5 +402,8 @@
   });
 })();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5feac14b8f014d3696b04e6bf5e19484"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
