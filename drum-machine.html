@@ -99,18 +99,32 @@
   .step.is-on.is-current::after { border-color:#fff1b8; }
   .step:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
   .step.is-muted { opacity:.35; }
+  .step:nth-child(odd) { translate:var(--swing-shift, 0px) 0; }
+  .sound { margin-top:22px; border:1px solid var(--line); border-radius:15px; background:var(--panel); padding:16px 24px 20px; }
+  .sound-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .sound-head h2 { margin:0; font-size:1.25rem; letter-spacing:-.02em; }
+  .voice-picker { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .voice-picker button { min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--muted); font:12px var(--mono); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+  .voice-picker button[aria-pressed="true"] { background:var(--lime); border-color:var(--lime); color:#17190f; font-weight:700; }
+  .knobs { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px 22px; }
+  .knob { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 10px; }
+  .knob label { color:var(--muted); font:11px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+  .knob output { color:var(--text); font:600 15px var(--mono); font-variant-numeric:tabular-nums; }
+  .knob input[type="range"] { grid-column:1 / -1; width:100%; height:6px; }
+  @media (max-width:760px) { .sound { padding:14px 16px 18px; } .knobs { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .swing-help { margin:0; padding:12px 24px 16px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); background:#161713; }
   .step.is-on.is-muted { background:#7e8d50; border-color:#7e8d50; }
   .lower-bar { display:flex; align-items:center; gap:10px; padding:15px 24px; border-top:1px solid var(--line); background:#161713; }
   .lower-bar .hint { margin-right:auto; color:var(--muted); font:10px var(--mono); }
   .lower-bar kbd { padding:3px 6px; border:1px solid #45463c; border-radius:4px; color:#c8c8bc; font:10px var(--mono); }
   .footer { display:flex; justify-content:space-between; gap:20px; margin-top:17px; color:var(--muted); font:10px var(--mono); }
   .footer span:last-child { text-align:right; }
-  /* Studio: visuals, recording and sending (lab/studio/studio.js loads after the first Play) */
+  /* Studio: visuals, readouts, recording and sending (lab/studio/studio.js loads after the first Play) */
   .studio { margin-top:22px; border:1px solid var(--line); border-radius:15px; background:var(--panel); overflow:hidden; }
   .studio-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; padding:18px 24px 14px; }
   .studio-head h2 { margin:0; font-size:1.25rem; letter-spacing:-.02em; }
   .studio-head p { margin:0; color:var(--muted); font-size:13px; max-width:46ch; }
-  #viz { display:block; width:100%; aspect-ratio:16/9; max-height:62vh; background:var(--bg); border-block:1px solid var(--line); }
+  #viz { display:block; width:100%; aspect-ratio:16/9; min-height:300px; max-height:70vh; background:#0e0b16; border-block:1px solid var(--line); }
   .studio-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 24px; }
   .studio-controls .play-button { min-width:150px; }
   .studio-controls .play-button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
@@ -120,11 +134,11 @@
   .clip-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
   .clip-actions a.secondary-button { display:inline-flex; align-items:center; text-decoration:none; }
   .send-form { border-top:1px solid var(--line); padding-top:14px; }
-  .clip[hidden], .send-form[hidden] { display:none; }
   .send-form .consent { display:flex; gap:10px; align-items:flex-start; color:#d5d4c9; font-size:13px; margin:0 0 12px; }
   .send-form .consent input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--lime); flex:none; }
   .send-form .trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .send-status { min-height:1.4em; color:var(--muted); font:12px var(--mono); margin:10px 0 0; }
+  .clip[hidden], .send-form[hidden] { display:none; }
   .studio .secondary-button { height:44px; }
   .studio .secondary-button[aria-pressed="true"] { border-color:var(--lime); color:var(--lime); }
   .privacy { margin:10px 0 0; color:var(--muted); font-size:12px; }
@@ -189,11 +203,20 @@
       <span class="hint">TIP &nbsp; Tap a pad to toggle it <span aria-hidden="true">·</span> <kbd>Space</kbd> play / stop</span>
       <div class="control">
         <label for="swing">Swing</label>
-        <input id="swing" type="range" min="0" max="45" value="0" aria-label="Swing amount">
+        <input id="swing" type="range" min="0" max="45" value="0" aria-label="Swing amount" aria-describedby="swingHelp">
         <div class="tempo-readout"><output id="swingValue" for="swing">0</output><span>%</span></div>
       </div>
       <button class="secondary-button" id="randomButton" type="button">↻ Randomize</button>
     </div>
+    <p class="swing-help" id="swingHelp">Swing pushes every second 16th note (steps 02, 04, 06 and so on) a little late, for a shuffle feel. Those pads slide right as you turn it up. Put hits on even-numbered steps to hear it best.</p>
+  </section>
+  <section class="sound" aria-labelledby="sound-title">
+    <div class="sound-head">
+      <h2 id="sound-title">Shape the sound</h2>
+      <button class="secondary-button" id="resetSound" type="button">Reset sounds</button>
+    </div>
+    <div class="voice-picker" id="voicePicker" role="group" aria-label="Choose a sound to shape"></div>
+    <div class="knobs" id="knobs"></div>
   </section>
   <section class="studio" id="studio" aria-labelledby="studio-title" data-send-url="">
     <div class="studio-head">
@@ -239,7 +262,7 @@
   const initialPattern = [
     [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],
     [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
-    [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],
+    [1,0,1,1,1,0,1,0,1,0,1,1,1,0,1,0],
     [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
     [0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0],
     [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
@@ -258,6 +281,9 @@
   let nextStepTime = 0;
   let schedulerId;
   let studioLoaded = false;
+  // Sound controls: one set per drum voice. Tune in semitones, decay and volume as multipliers, tone 0 (dark) to 1 (bright).
+  const VOICE_DEFAULTS = { tune: 0, decay: 1, tone: 0.5, volume: 1 };
+  const voiceParams = Object.fromEntries(tracks.map(track => [track.type, { ...VOICE_DEFAULTS }]));
   const announce = playing => window.dispatchEvent(new CustomEvent("beatlab:state", { detail: { playing } }));
   const lookahead = 0.1;
   const scheduleInterval = 25;
@@ -287,7 +313,10 @@
       pad.addEventListener("click", () => {
         pattern[trackIndex][step] = pattern[trackIndex][step] ? 0 : 1;
         paintPad(pad, pattern[trackIndex][step]);
-        if (pattern[trackIndex][step] && audioContext) playSound(track.type, audioContext.currentTime);
+        if (pattern[trackIndex][step] && audioContext) {
+          playSound(track.type, audioContext.currentTime);
+          announceHit([track.type], audioContext.currentTime, -1);
+        }
       });
       row.append(pad);
       paintPad(pad, pattern[trackIndex][step]);
@@ -308,6 +337,7 @@
   }
 
   function noise(time, duration, filterType, frequency, volume, decay = 0.02) {
+    frequency = Math.min(Math.max(frequency, 40), 18000);
     const source = audioContext.createBufferSource();
     const filter = audioContext.createBiquadFilter();
     const gain = audioContext.createGain();
@@ -321,50 +351,72 @@
     source.stop(time + duration + decay);
   }
 
-  function tone(time, startFrequency, endFrequency, duration, volume, wave = "sine") {
+  function tone(time, startFrequency, endFrequency, duration, volume, wave = "sine", cutoff = 20000) {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
+    let out = gain;
+    if (cutoff < 18000) {
+      const lowpass = audioContext.createBiquadFilter();
+      lowpass.type = "lowpass";
+      lowpass.frequency.setValueAtTime(Math.max(cutoff, 60), time);
+      gain.connect(lowpass);
+      out = lowpass;
+    }
     oscillator.type = wave;
     oscillator.frequency.setValueAtTime(startFrequency, time);
     oscillator.frequency.exponentialRampToValueAtTime(endFrequency, time + duration);
     gain.gain.setValueAtTime(volume, time);
     gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
-    oscillator.connect(gain).connect(masterGain);
+    oscillator.connect(gain);
+    out.connect(masterGain);
     oscillator.start(time);
     oscillator.stop(time + duration + 0.01);
   }
 
   function playSound(type, time) {
     if (!audioContext || !noiseBuffer) return;
+    const p = voiceParams[type] || VOICE_DEFAULTS;
+    const pitch = 2 ** (p.tune / 12);
+    const len = p.decay;
+    const vol = p.volume;
+    const bright = 2 ** ((p.tone - 0.5) * 2);      // noise filters: half to double
+    const cutoff = 250 * 2 ** (p.tone * 6.5);       // tones: about 250 Hz to beyond hearing
     switch (type) {
       case "kick":
-        tone(time, 155, 44, 0.22, 0.95);
+        tone(time, 155 * pitch, 44 * pitch, 0.22 * len, 0.95 * vol, "sine", cutoff);
         break;
       case "snare":
-        noise(time, 0.19, "highpass", 1400, 0.42);
-        tone(time, 190, 100, 0.12, 0.28, "triangle");
+        noise(time, 0.19 * len, "highpass", 1400 * bright * pitch, 0.42 * vol);
+        tone(time, 190 * pitch, 100 * pitch, 0.12 * len, 0.28 * vol, "triangle", cutoff);
         break;
       case "hat":
-        noise(time, 0.055, "highpass", 7200, 0.2, 0.01);
+        noise(time, 0.055 * len, "highpass", 7200 * bright * pitch, 0.2 * vol, 0.01);
         break;
       case "openHat":
-        noise(time, 0.28, "highpass", 6500, 0.18, 0.02);
+        noise(time, 0.28 * len, "highpass", 6500 * bright * pitch, 0.18 * vol, 0.02);
         break;
       case "clap":
-        [0, 0.025, 0.05].forEach(offset => noise(time + offset, 0.11, "bandpass", 1200, 0.2));
+        [0, 0.025, 0.05].forEach(offset => noise(time + offset * len, 0.11 * len, "bandpass", 1200 * bright * pitch, 0.2 * vol));
         break;
       case "rim":
-        tone(time, 880, 320, 0.045, 0.32, "triangle");
+        tone(time, 880 * pitch, 320 * pitch, 0.045 * len, 0.32 * vol, "triangle", cutoff);
         break;
       default:
         break;
     }
   }
 
+  // Tell the studio what plays and when, so visuals and readouts land on the beat.
+  const announceHit = (types, time, step) => window.dispatchEvent(new CustomEvent("beatlab:hit", {
+    detail: { types, time, step, bpm: Number(tempoInput.value), swing: Number(swingInput.value) }
+  }));
+
   function scheduleStep(step, time) {
+    const hits = [];
     pattern.forEach((row, trackIndex) => {
-      if (row[step]) playSound(tracks[trackIndex].type, time);
+      if (row[step]) { playSound(tracks[trackIndex].type, time); hits.push(tracks[trackIndex].type); }
     });
+    announceHit(hits, time, step);
     window.setTimeout(() => {
       if (!isPlaying) return;
       document.querySelectorAll(".step.is-current").forEach(pad => pad.classList.remove("is-current"));
@@ -440,9 +492,15 @@
   tempoInput.addEventListener("input", () => {
     document.getElementById("tempoValue").value = tempoInput.value;
   });
-  swingInput.addEventListener("input", () => {
+  const showSwing = () => {
     document.getElementById("swingValue").value = swingInput.value;
-  });
+    // Slide the swung pads (steps 02, 04 ...) right by up to 6px so the change is visible too.
+    trackRoot.style.setProperty("--swing-shift", `${(Number(swingInput.value) / 45) * 6}px`);
+  };
+  swingInput.addEventListener("input", showSwing);
+  swingInput.addEventListener("change", () => window.dispatchEvent(new CustomEvent("beatlab:control", { detail: { voice: "all", control: "swing", value: Number(swingInput.value) } })));
+  tempoInput.addEventListener("change", () => window.dispatchEvent(new CustomEvent("beatlab:control", { detail: { voice: "all", control: "tempo", value: Number(tempoInput.value) } })));
+  showSwing();
   document.getElementById("clearButton").addEventListener("click", () => {
     pattern.forEach((row, trackIndex) => row.forEach((_, step) => {
       pattern[trackIndex][step] = 0;
@@ -457,6 +515,66 @@
       paintPad(document.querySelector(`.step[data-track="${trackIndex}"][data-step="${step}"]`), row[step]);
     }));
   });
+  // Sound controls: pick a voice, then tune, length, tone and volume. A change plays the voice once so you hear it.
+  const KNOBS = [
+    { key: "tune", label: "Tune", min: -12, max: 12, step: 1, show: v => `${v > 0 ? "+" : ""}${v} st` },
+    { key: "decay", label: "Length", min: 0.25, max: 2.5, step: 0.05, show: v => `${Math.round(v * 100)}%` },
+    { key: "tone", label: "Tone", min: 0, max: 1, step: 0.01, show: v => (v < 0.35 ? "Dark " : v > 0.65 ? "Bright " : "") + `${Math.round(v * 100)}` },
+    { key: "volume", label: "Volume", min: 0, max: 1.5, step: 0.05, show: v => `${Math.round(v * 100)}%` }
+  ];
+  let selectedVoice = tracks[0].type;
+  const picker = document.getElementById("voicePicker");
+  const knobRoot = document.getElementById("knobs");
+  tracks.forEach(track => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = track.name;
+    b.dataset.voice = track.type;
+    b.setAttribute("aria-pressed", String(track.type === selectedVoice));
+    b.addEventListener("click", () => {
+      selectedVoice = track.type;
+      picker.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      paintKnobs();
+      preview();
+    });
+    picker.append(b);
+  });
+  KNOBS.forEach(k => {
+    const wrap = document.createElement("div");
+    wrap.className = "knob";
+    wrap.innerHTML = `<label for="knob-${k.key}">${k.label}</label><output id="knob-${k.key}-value" for="knob-${k.key}"></output>` +
+      `<input id="knob-${k.key}" type="range" min="${k.min}" max="${k.max}" step="${k.step}">`;
+    const input = wrap.querySelector("input");
+    input.addEventListener("input", () => {
+      voiceParams[selectedVoice][k.key] = Number(input.value);
+      wrap.querySelector("output").value = k.show(Number(input.value));
+      window.dispatchEvent(new CustomEvent("beatlab:control", { detail: { voice: selectedVoice, control: k.key, value: Number(input.value) } }));
+    });
+    input.addEventListener("change", preview);
+    knobRoot.append(wrap);
+  });
+  function paintKnobs() {
+    const p = voiceParams[selectedVoice];
+    const name = tracks.find(t => t.type === selectedVoice).name;
+    KNOBS.forEach(k => {
+      const input = document.getElementById(`knob-${k.key}`);
+      input.value = String(p[k.key]);
+      input.setAttribute("aria-label", `${name} ${k.label.toLowerCase()}`);
+      document.getElementById(`knob-${k.key}-value`).value = k.show(p[k.key]);
+    });
+  }
+  function preview() {
+    if (!audioContext || isPlaying) return;
+    playSound(selectedVoice, audioContext.currentTime);
+    announceHit([selectedVoice], audioContext.currentTime, -1);
+  }
+  document.getElementById("resetSound").addEventListener("click", () => {
+    Object.values(voiceParams).forEach(p => Object.assign(p, VOICE_DEFAULTS));
+    paintKnobs();
+    window.dispatchEvent(new CustomEvent("beatlab:control", { detail: { voice: "all", control: "reset", value: 0 } }));
+  });
+  paintKnobs();
+
   // The recorder asks for the beat to start when someone presses Record while it's stopped.
   window.addEventListener("beatlab:play-request", () => {
     if (!isPlaying) start().catch(error => console.error("Audio playback failed:", error));

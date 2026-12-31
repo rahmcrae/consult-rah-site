@@ -1,9 +1,11 @@
-// Run with: node --test tests/js/
+// Run with: node --test tests/js/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { pickMimeType, extensionFor, clipName, MAX_SECONDS } from "../../lab/studio/studio.js";
+import { burstSize, toDb, headline, VOICES, MAX_PARTICLES } from "../../lab/studio/visuals.js";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { pickMimeType, extensionFor, bandLevels, clipName, MAX_SECONDS, MAX_BYTES } from "../../lab/studio/studio.js";
+import { MAX_BYTES } from "../../lab/studio/send.js";
 
 test("picks the first supported recording format", () => {
   assert.equal(pickMimeType((t) => t.startsWith("video/webm;codecs=vp8")), "video/webm;codecs=vp8,opus");
@@ -18,19 +20,35 @@ test("names clips by date with the right extension", () => {
   assert.equal(extensionFor("video/mp4;codecs=avc1,mp4a"), "mp4");
 });
 
-test("band levels stay between 0 and 1 and find the kick", () => {
-  const silent = bandLevels(new Uint8Array(512));
-  assert.deepEqual(silent, { low: 0, mid: 0, high: 0 });
-  const kick = new Uint8Array(512);
-  kick.fill(255, 0, 20);
-  const lv = bandLevels(kick);
-  assert.ok(lv.low > 0.4 && lv.low <= 1);
-  assert.equal(lv.high, 0);
-  assert.ok(bandLevels(new Uint8Array(512).fill(255)).mid === 1);
+test("recordings stop at 20 seconds", () => {
+  assert.equal(MAX_SECONDS, 20);
 });
 
-test("limits match what Rah asked for", () => {
-  assert.equal(MAX_SECONDS, 20);
+test("particle bursts never overflow the pool", () => {
+  assert.equal(burstSize(["kick"], 1000), VOICES.kick.count);
+  assert.equal(burstSize(["kick", "snare"], 10), 10);
+  assert.equal(burstSize(["kick"], 0), 0);
+  assert.equal(burstSize(["nope"], 50), 0);
+  assert.ok(burstSize(["kick"], 1000, true) < VOICES.kick.count);
+  assert.ok(MAX_PARTICLES <= 500);
+});
+
+test("readouts name the loudest sound and show decibels", () => {
+  assert.equal(headline(["hat", "kick"]), "kick");
+  assert.equal(headline(["hat", "clap"]), "clap");
+  assert.equal(headline([]), "");
+  assert.equal(toDb(1), 0);
+  assert.equal(Math.round(toDb(0.5)), -6);
+  assert.equal(toDb(0), -60);
+});
+
+test("every drum voice in the kit has a look and a label", () => {
+  for (const t of ["kick", "snare", "hat", "openHat", "clap", "rim"]) {
+    assert.ok(VOICES[t] && VOICES[t].label && VOICES[t].color, t);
+  }
+});
+
+test("send cap matches the inbox", () => {
   assert.equal(MAX_BYTES, 8 * 1024 * 1024);
 });
 

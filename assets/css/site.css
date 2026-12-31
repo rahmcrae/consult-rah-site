@@ -75,6 +75,16 @@ section.block > h2{font-size:clamp(1.5rem,3vw,2rem); margin:0 0 8px;}
 .key:hover{background:color-mix(in srgb,var(--c) 26%,var(--bg));}
 .key.hit{background:var(--c); color:var(--bg); transform:translateY(3px) scale(.98);}
 .keys .hint{font-size:.86rem; color:var(--text-faint); margin:12px 0 0;}
+.keys-top{display:flex; justify-content:space-between; gap:16px; align-items:flex-start;}
+.now{margin:0; text-align:right; display:flex; flex-direction:column; align-items:flex-end; flex:none;}
+.now #noteName{font:800 2.2rem/1 var(--display); color:var(--accent-strong);}
+.now #noteHz{font:13px var(--mono); color:var(--text-faint); margin-top:4px;}
+.key-knobs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 16px; margin-top:16px;}
+.knob{display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 8px;}
+.knob label{font:12px var(--mono); color:var(--text-faint);}
+.knob output{font:600 13px var(--mono); color:var(--text);}
+.knob input[type=range]{grid-column:1/-1; width:100%; accent-color:var(--accent-strong); min-height:28px;}
+.link-button{background:none; border:0; padding:0 0 0 6px; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; min-height:24px;}
 
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px;}
 .project{display:flex; flex-direction:column; gap:10px;}
@@ -109,6 +119,7 @@ section.block > h2{font-size:clamp(1.5rem,3vw,2rem); margin:0 0 8px;}
   .site-nav{flex-basis:100%;}
   .site-nav ul{flex-wrap:wrap; overflow:visible;}
   .key{height:110px;}
+  .key-knobs{grid-template-columns:repeat(2,minmax(0,1fr));}
   main{padding:0 16px 48px;}
 }
 @media (prefers-reduced-motion:reduce){
