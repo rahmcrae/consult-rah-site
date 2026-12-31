@@ -105,7 +105,33 @@
   .lower-bar kbd { padding:3px 6px; border:1px solid #45463c; border-radius:4px; color:#c8c8bc; font:10px var(--mono); }
   .footer { display:flex; justify-content:space-between; gap:20px; margin-top:17px; color:var(--muted); font:10px var(--mono); }
   .footer span:last-child { text-align:right; }
+  /* Studio: visuals, recording and sending (lab/studio/studio.js loads after the first Play) */
+  .studio { margin-top:22px; border:1px solid var(--line); border-radius:15px; background:var(--panel); overflow:hidden; }
+  .studio-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; padding:18px 24px 14px; }
+  .studio-head h2 { margin:0; font-size:1.25rem; letter-spacing:-.02em; }
+  .studio-head p { margin:0; color:var(--muted); font-size:13px; max-width:46ch; }
+  #viz { display:block; width:100%; aspect-ratio:16/9; max-height:62vh; background:var(--bg); border-block:1px solid var(--line); }
+  .studio-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 24px; }
+  .studio-controls .play-button { min-width:150px; }
+  .studio-controls .play-button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+  .rec-status { color:var(--muted); font:12px var(--mono); }
+  .clip { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; padding:4px 24px 22px; }
+  .clip video { width:100%; border-radius:10px; border:1px solid var(--line); background:#000; }
+  .clip-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  .clip-actions a.secondary-button { display:inline-flex; align-items:center; text-decoration:none; }
+  .send-form { border-top:1px solid var(--line); padding-top:14px; }
+  .clip[hidden], .send-form[hidden] { display:none; }
+  .send-form .consent { display:flex; gap:10px; align-items:flex-start; color:#d5d4c9; font-size:13px; margin:0 0 12px; }
+  .send-form .consent input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--lime); flex:none; }
+  .send-form .trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .send-status { min-height:1.4em; color:var(--muted); font:12px var(--mono); margin:10px 0 0; }
+  .studio .secondary-button { height:44px; }
+  .studio .secondary-button[aria-pressed="true"] { border-color:var(--lime); color:var(--lime); }
+  .privacy { margin:10px 0 0; color:var(--muted); font-size:12px; }
+  .privacy a { color:var(--lime); }
   @media (max-width:760px) {
+    .clip { grid-template-columns:minmax(0,1fr); padding:4px 16px 18px; }
+    .studio-head, .studio-controls { padding-inline:16px; }
     .shell { padding:22px 18px 30px; }
     .topline { margin-bottom:38px; }
     .intro { align-items:start; flex-direction:column; gap:12px; }
@@ -169,7 +195,36 @@
       <button class="secondary-button" id="randomButton" type="button">↻ Randomize</button>
     </div>
   </section>
+  <section class="studio" id="studio" aria-labelledby="studio-title" data-send-url="">
+    <div class="studio-head">
+      <h2 id="studio-title">Watch it move</h2>
+      <p>The visuals follow your beat, using only the drum machine's sound (never your microphone). Record up to 20 seconds to keep or share.</p>
+    </div>
+    <canvas id="viz" role="img" aria-label="Visuals that move with the beat"></canvas>
+    <div class="studio-controls">
+      <button class="play-button" id="recordButton" type="button" aria-pressed="false" disabled>● Record</button>
+      <button class="secondary-button" id="calmButton" type="button" aria-pressed="false">Calm visuals</button>
+      <span class="rec-status" id="recStatus" role="status" aria-live="polite">Press Play beat to start the visuals.</span>
+    </div>
+    <div class="clip" id="clipPanel" hidden>
+      <video id="clipVideo" controls playsinline aria-label="Your recorded clip"></video>
+      <div>
+        <div class="clip-actions">
+          <a class="secondary-button" id="downloadLink" href="#studio">Download clip</a>
+          <button class="secondary-button" id="discardButton" type="button">Discard</button>
+        </div>
+        <form class="send-form" id="sendForm" hidden>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required>
+            <span>Send this clip to Rah McRae at Consult Rah. It may be featured on consult-rah.com after review. Please keep faces and personal details out of it.</span></label>
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="play-button" id="sendButton" type="submit">Send your beat</button>
+          <p class="send-status" id="sendStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
   <footer class="footer"><span>6 voices · 16 steps · infinite possibilities</span><span>Turn your sound on. You know you want to.</span></footer>
+  <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Clips you choose to send go to Rah and are only shown after review. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
 </main>
 <script>
 (() => {
@@ -202,6 +257,8 @@
   let currentStep = 0;
   let nextStepTime = 0;
   let schedulerId;
+  let studioLoaded = false;
+  const announce = playing => window.dispatchEvent(new CustomEvent("beatlab:state", { detail: { playing } }));
   const lookahead = 0.1;
   const scheduleInterval = 25;
 
@@ -339,6 +396,13 @@
       noiseBuffer = createNoiseBuffer(audioContext);
     }
     await audioContext.resume();
+    if (!studioLoaded) {
+      // Load the visuals and recorder only once someone actually plays.
+      studioLoaded = true;
+      import("/lab/studio/studio.js")
+        .then(studio => studio.mount({ context: audioContext, output: masterGain, playing: true }, document.getElementById("studio")))
+        .catch(error => console.error("Studio failed to load:", error));
+    }
     isPlaying = true;
     currentStep = 0;
     nextStepTime = audioContext.currentTime + 0.05;
@@ -350,6 +414,7 @@
     document.getElementById("playLabel").textContent = "Stop beat";
     document.getElementById("statusText").textContent = "Beat is playing";
     status.classList.add("playing");
+    announce(true);
   }
 
   function stop() {
@@ -362,6 +427,7 @@
     document.getElementById("playLabel").textContent = "Play beat";
     document.getElementById("statusText").textContent = "Ready when you are";
     status.classList.remove("playing");
+    announce(false);
   }
 
   playButton.addEventListener("click", () => {
@@ -390,6 +456,10 @@
       row[step] = Math.random() < chance ? 1 : 0;
       paintPad(document.querySelector(`.step[data-track="${trackIndex}"][data-step="${step}"]`), row[step]);
     }));
+  });
+  // The recorder asks for the beat to start when someone presses Record while it's stopped.
+  window.addEventListener("beatlab:play-request", () => {
+    if (!isPlaying) start().catch(error => console.error("Audio playback failed:", error));
   });
   document.addEventListener("keydown", event => {
     if (event.code !== "Space" || event.repeat || event.target.matches("input, button, a")) return;
