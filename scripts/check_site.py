@@ -2,7 +2,7 @@
 
 Run before merging to main (CI runs it too):
 
-    uv run python scripts/check_site.py            # checks index.html, 404.html and drum-machine.html
+    uv run python scripts/check_site.py            # checks every page listed in PAGES
 
 It fails (exit code 1) and lists every problem when:
 - a placeholder is still on a page: any element with a ``data-todo`` attribute,
@@ -10,7 +10,9 @@ It fails (exit code 1) and lists every problem when:
 - a required head tag is missing (title, description, canonical, Open Graph image,
   Twitter card, favicon) or the JSON-LD block isn't valid JSON;
 - an in-page link (``href="#id"``) points at an id that doesn't exist;
-- a local file (a relative or root-relative ``src``/``href``) doesn't exist in the repo;
+- a local file (a relative or root-relative ``src``/``href``) doesn't exist in the repo.
+  Relative paths resolve from the page's own folder, root-relative ones from the repo root,
+  and a link to a folder (``lab/``) needs that folder's ``index.html``;
 - an image has no ``alt`` attribute.
 
 Anything inside a ``<template>`` element is ignored: templates are drafts that the
@@ -78,8 +80,8 @@ class _Scanner(HTMLParser):
                 if len(value) > 1:
                     self.scan.fragment_links.append(value[1:])
             elif value and not SCHEME_RE.match(value) and not value.startswith("//"):
-                path = value.split("#", 1)[0].split("?", 1)[0].lstrip("/")
-                if path:
+                path = value.split("#", 1)[0].split("?", 1)[0]
+                if path.strip("/"):
                     self.scan.local_refs.append(path)
         if tag == "img" and "alt" not in a:
             self.scan.images_without_alt.append(a.get("src", "(no src)"))
@@ -130,10 +132,20 @@ REQUIRED_META = ("description", "og:title", "og:description", "og:image", "twitt
 REQUIRED_LINKS = ("canonical", "icon")
 
 
+def resolve_ref(ref: str, page: Path, repo_root: Path) -> Path:
+    """Map a local src/href to the file it serves: root-relative from the repo root,
+    relative from the page's folder, and a folder to its index.html."""
+    base = repo_root if ref.startswith("/") else page.parent
+    target = base / ref.lstrip("/")
+    if ref.endswith("/") or target.is_dir():
+        target = target / "index.html"
+    return target
+
+
 def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> list[str]:
     """Return a list of human-readable problems for one page (empty when it passes)."""
     scan = scan_html(path.read_text(encoding="utf-8"))
-    name = path.name
+    name = path.relative_to(repo_root).as_posix()
     problems: list[str] = []
 
     problems += [f"{name}: placeholder still on the page: {t}" for t in scan.todos]
@@ -141,7 +153,7 @@ def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> lis
     problems += [f"{name}: link to #{f} has no matching id" for f in scan.fragment_links if f not in scan.ids]
     problems += [f"{name}: image has no alt text: {s}" for s in scan.images_without_alt]
     for ref in scan.local_refs:
-        if not (repo_root / ref).is_file():
+        if not resolve_ref(ref, path, repo_root).is_file():
             problems.append(f"{name}: local file not found: {ref}")
 
     if not scan.title.strip():
@@ -159,7 +171,12 @@ def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> lis
     return problems
 
 
-PAGES = (("index.html", True), ("404.html", False), ("drum-machine.html", False))
+PAGES = (
+    ("index.html", True),
+    ("404.html", False),
+    ("drum-machine.html", False),
+    ("lab/index.html", True),
+)
 
 
 def run(repo_root: Path) -> list[str]:

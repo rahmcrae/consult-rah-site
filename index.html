@@ -255,6 +255,13 @@
   .contact-list dt{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); }
   .contact-list dd{ margin:2px 0 0; overflow-wrap:break-word; }
   .note{ font-size:.88rem; color:var(--text-faint); }
+
+  /* Off the clock: door to the Lab */
+  .offclock-h{ font-weight:600; font-size:clamp(1.3rem, 2.4vw, 1.6rem); margin:0 0 18px; }
+
+  /* Footer: one line, privacy note */
+  .site-footer{ max-width:var(--maxw); margin:0 auto; padding:18px 24px 28px; color:var(--text-faint); font-size:.85rem; }
+  .site-footer p{ margin:0; max-width:75ch; }
   #copyEmailBtn{ margin-top:8px; display:flex; }
 
 
@@ -304,6 +311,7 @@
     html{ scroll-padding-top:120px; }
     .site-header .inner{ flex-wrap:wrap; gap:4px; padding:8px 16px; }
     .site-nav{ flex-basis:100%; }
+    .site-nav ul{ flex-wrap:wrap; overflow:visible; }
     .hero-split{ padding:36px 0 32px; }
     .stats-row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
@@ -352,6 +360,7 @@
         <li><a href="#coaching">Coaching</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="lab/">Lab</a></li>
         <li><a class="nav-cta" href="#contact">Book a call</a></li>
       </ul>
     </nav>
@@ -683,10 +692,23 @@
     </p>
     <p>
       I'm a Brooklyn native from a family of educators, and I bring that same focus on clarity and
-      collaboration to every engagement. Outside of client work, you'll find me building creative tech
-      projects, exploring new places, getting outdoors, and spending time with my beloved family and pets.
+      collaboration to every engagement. Outside of client work, you'll find me building
+      <a href="lab/">creative tech projects</a>, exploring new places, getting outdoors, and spending time with my beloved family and pets.
     </p>
     <p class="previously">Previously at Mindshare, Havas, Microsoft and MediaCom</p>
+  </section>
+
+  <!-- OFF THE CLOCK: a small door to the Lab. Business in the front, party in the back. -->
+  <section class="block offclock" aria-labelledby="offclock-h">
+    <h2 id="offclock-h" class="offclock-h">Off the clock</h2>
+    <div class="offer-grid">
+      <a class="door c3" href="lab/">
+        <span class="eyebrow">The Lab</span>
+        <p class="door-title">Browser instruments and creative tech</p>
+        <p>Play Beat Lab, a drum machine that runs in your browser, and a five-note keyboard. More experiments are on the way.</p>
+        <span class="go">Visit the Lab <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </section>
 
   <!--
@@ -740,6 +762,9 @@
 
 </main>
 
+<footer class="site-footer">
+  <p>Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
+</footer>
 
 <script>
   // Copy email: reads the address from the button so it lives in one place.
