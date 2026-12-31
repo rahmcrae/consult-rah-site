@@ -22,5 +22,5 @@ jobs:
         with:
           files: ./coverage.xml
 
-      # Fails while any placeholder (price, booking link, email) is still on the page.
+      # Fails while any placeholder (price, booking link) is still on the page.
       - run: uv run python -m scripts.check_site
