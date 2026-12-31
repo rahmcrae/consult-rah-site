@@ -163,7 +163,7 @@
 
   /* Stats */
   .stats-row{
-    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:0;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0;
     padding:32px 0; border-bottom:1px solid var(--border);
   }
   .stat{ background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; }
@@ -314,6 +314,7 @@
     .site-nav ul{ flex-wrap:wrap; overflow:visible; }
     .hero-split{ padding:36px 0 32px; }
     .stats-row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stats-row .stat:last-child:nth-child(odd){ grid-column:1 / -1; }
   }
   @media (max-width:400px){
     main{ padding:0 16px; }
@@ -406,7 +407,6 @@
     <div class="stat c1"><dt>years in data</dt><dd>9+</dd></div>
     <div class="stat c2"><dt>years in analytics engineering</dt><dd>5+</dd></div>
     <div class="stat c3"><dt>years teaching and coaching in data</dt><dd>4</dd></div>
-    <div class="stat c4"><dt>daily active users supported</dt><dd>12M+</dd></div>
   </dl>
 
   <!-- 01 CONSULTING -->
@@ -541,7 +541,7 @@
           <li class="role c1">
             <h3>Fetch · Senior Analytics Engineer</h3>
             <p class="meta">Aug 2020 to now, from Data Analyst to Senior Analytics Engineer · NYC metro, remote</p>
-            <p>Lead data modeling and orchestration for a platform with 12M+ daily active users; reduced batch processing costs by $300 a day.</p>
+            <p>Lead data modeling and orchestration for a consumer rewards platform; reduced daily batch processing costs and improved team efficiency.</p>
           </li>
           <li class="role c2">
             <h3>COOP Careers · Instructor to Executive Coach, Data Analytics</h3>
@@ -577,8 +577,8 @@
             <span class="exp-meta">Senior Analytics Engineer (Jul 2023 to now) · Analytics Engineer (Oct 2022 to Jul 2023) · Junior Analytics Engineer (Oct 2021 to Oct 2022) · Data Analyst (Aug 2020 to Oct 2021) · NYC metro, remote</span>
             <p class="exp-blurb">"America's Rewards App": users earn points shopping, scanning receipts and playing games across 600+ brands, redeemable for gift cards.</p>
             <ul>
-              <li>Progressed from Data Analyst to Senior Analytics Engineer. Own dbt and Snowflake data modeling and Airflow orchestration for a platform serving 12M+ daily active users, plus real-time pipelines on Kafka and Apache Flink for low-latency event streaming.</li>
-              <li>Cut batch processing costs by $300 a day and infrastructure deploy time via Terraform (20+ repeatable deployments). Automated data quality testing (dbt tests, custom SQL) cut incident response time about 20%.</li>
+              <li>Progressed from Data Analyst to Senior Analytics Engineer. Own dbt and Snowflake data modeling and Airflow orchestration for a platform serving 14M+ active users, plus real-time pipelines on Kafka and Apache Flink for low-latency event streaming.</li>
+              <li>Reduced daily batch processing costs and cut infrastructure deploy time via Terraform (20+ repeatable deployments). Automated data quality testing (dbt tests, custom SQL) cut incident response time about 20%.</li>
               <li>Ship dashboards and reporting (Grafana, Tableau) that partner and revenue teams check daily. Led cross-team data model standardization, aligning business logic and metric definitions org-wide.</li>
             </ul>
           </div>
