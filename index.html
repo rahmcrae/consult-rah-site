@@ -3,302 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rah A. McRae — Analytics Engineering &amp; Creative Technology Consulting</title>
-<meta name="description" content="Rah A. McRae — analytics engineering consulting: dbt, SQL, Snowflake, and data pipelines, with a full-stack and creative-technologist edge.">
+<title>Consult Rah · Data modeling and orchestration consulting</title>
+<meta name="description" content="Rah A. McRae designs data models, metrics and orchestrated pipelines for data teams on any stack, and coaches professionals moving into data careers. New York, working remotely.">
 <meta name="theme-color" content="#12141a">
 <meta name="author" content="Rah A. McRae">
-<link rel="icon" href="data:,">
+<link rel="canonical" href="https://consult-rah.com/">
 
-<!-- Open Graph -->
+<!-- Icons: Lineage R kit (consult-rah-rebrand/final) -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Open Graph and link previews -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rah A. McRae — Analytics Engineering &amp; Creative Technology Consulting">
-<meta property="og:description" content="Analytics engineering consulting — dbt, SQL, Snowflake, Airflow — plus full-stack and creative-technology work.">
+<meta property="og:site_name" content="Consult Rah">
+<meta property="og:title" content="Consult Rah · Data modeling and orchestration consulting">
+<meta property="og:description" content="Data models and pipelines your business can rely on, on any stack. Plus career coaching for data professionals.">
 <meta property="og:url" content="https://consult-rah.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consult Rah logo: an R on two amber dots, with the words Analytics engineering and Creative technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
+
+<!-- Structured data: only facts already stated on this page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Consult Rah",
+  "url": "https://consult-rah.com/",
+  "logo": "https://consult-rah.com/assets/icon-512.png",
+  "image": "https://consult-rah.com/assets/og-image-1200x630.png",
+  "description": "Platform-agnostic analytics engineering consulting: data modeling, metrics and pipeline orchestration, plus data career coaching.",
+  "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"},
+  "founder": {
+    "@type": "Person",
+    "name": "Rah A. McRae",
+    "jobTitle": "Senior Analytics Engineer",
+    "alumniOf": "Binghamton University School of Management",
+    "sameAs": ["https://www.linkedin.com/in/ramcrae/", "https://github.com/rahmcrae"]
+  },
+  "knowsAbout": ["Analytics engineering", "Data modeling", "Data orchestration", "Metrics layers", "Data quality", "Career coaching"]
+}
+</script>
 
 <style>
+  /* Brand tokens: Lineage R kit, consult-rah-rebrand/tokens.css.
+     Every text color below passes WCAG AA (4.5:1) on both --bg and --bg-raised. */
   :root{
-    --bg: #12141a;
+    --bg: #12141a;          /* Ink */
     --bg-raised: #181b22;
-    --border: #262b35;
-    --text: #e7e9ee;
-    --text-dim: #9aa1b2;
-    --text-faint: #656d80;
-    --accent: #7ee3c3;
-    --accent-dim: #3f6f61;
-    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --border: #2a2f3a;
+    --text: #f7f5f0;        /* Paper */
+    --text-dim: #c9cdd6;    /* Mist */
+    --text-faint: #a3aab9;  /* labels and meta (was #656d80, about 3.2:1) */
+    --accent: #a5b4fc;      /* Lavender: links */
+    --accent-strong: #f5b83d; /* Amber: primary button, highlights */
+    --accent-line: #4b55c9; /* Indigo-ish, borders and hover lines only */
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --display: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --maxw: 1200px;
+    /* Rainbow from the original site; each passes 4.5:1 on --bg and --bg-raised */
+    --r1: #ff6b6b; --r2: #ffd93d; --r3: #7ee3c3; --r4: #4d96ff; --r5: #b980f0;
+    --rainbow: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5));
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:76px;}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.55;
-    font-size:16px;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); line-height:1.6; font-size:16px;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  a{color:var(--accent); text-decoration:none;}
-  a:hover{text-decoration:underline;}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
+  a:hover{text-decoration-thickness:2px;}
+  :focus-visible{outline:3px solid var(--accent-strong); outline-offset:3px; border-radius:4px;}
+  h1,h2,h3{font-family:var(--display); line-height:1.15;}
+  img{max-width:100%; height:auto;}
 
   .skip-link{ position:absolute; left:-999px; top:auto; }
   .skip-link:focus{
-    left:16px; top:16px; background:var(--accent); color:#0a0c10;
-    padding:8px 14px; border-radius:6px; z-index:100;
+    left:16px; top:16px; background:var(--accent-strong); color:var(--bg);
+    padding:8px 14px; border-radius:6px; z-index:100; text-decoration:none;
   }
 
-  /* Utility bar */
-  .utility-bar{ border-bottom:1px solid var(--border); background:var(--bg-raised); }
-  .utility-bar .inner{
+  /* Placeholders Rah fills in before publishing. scripts/check_site.py fails while any remain. */
+  [data-todo]{ outline:2px dashed var(--accent-strong); outline-offset:2px; }
+
+  /* Header and menu */
+  .site-header{
+    position:sticky; top:0; z-index:20; background:rgba(18,20,26,.96);
+    border-bottom:1px solid var(--border); backdrop-filter:blur(6px);
+  }
+  .site-header .inner{
     max-width:var(--maxw); margin:0 auto; padding:10px 24px;
-    display:flex; align-items:center; justify-content:flex-end; gap:16px;
-    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    display:flex; align-items:center; gap:20px;
   }
-  .utility-bar button{
-    background:none; border:1px solid var(--border); color:var(--text-dim);
-    font-family:var(--mono); font-size:12.5px; padding:5px 10px; border-radius:5px;
-    cursor:pointer;
+  .brand{ display:flex; align-items:center; flex:none; }
+  .brand img{ display:block; height:34px; width:auto; }
+  .site-nav{ flex:1; min-width:0; }
+  .site-nav ul{
+    list-style:none; margin:0; padding:0; display:flex; gap:4px; justify-content:flex-end;
+    overflow-x:auto; scrollbar-width:none;
   }
-  .utility-bar button:hover{ color:var(--text); border-color:var(--accent-dim); }
+  .site-nav ul::-webkit-scrollbar{ display:none; }
+  .site-nav a{
+    display:block; padding:10px 10px; color:var(--text-dim); text-decoration:none;
+    font-size:.92rem; white-space:nowrap; border-radius:6px;
+  }
+  .site-nav a:hover{ color:var(--text); background:var(--bg-raised); }
+  .site-nav a.nav-cta{ color:var(--bg); background:var(--accent-strong); font-weight:600; margin-left:6px; }
+  .site-nav a.nav-cta:hover{ background:#f8c867; }
 
-  main{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  main{max-width:var(--maxw); margin:0 auto; padding:0 24px 48px;}
 
-  /* Hero + Contact split (top of page) */
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; min-height:44px;
+    font-family:var(--mono); font-size:14px; border-radius:6px; padding:10px 18px;
+    border:1px solid var(--border); color:var(--text); text-decoration:none;
+  }
+  .btn:hover{ border-color:var(--accent); }
+  .btn.primary{ background:var(--accent-strong); color:var(--bg); border-color:var(--accent-strong); font-weight:700; }
+  .btn.primary:hover{ background:#f8c867; }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:12px; }
+
+  /* Hero */
   .hero-split{
-    display:grid; grid-template-columns:1fr clamp(300px, 30vw, 380px); gap:40px; align-items:start;
-    padding:56px 0 40px; border-bottom:1px solid var(--border);
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:40px; align-items:start;
+    padding:56px 0 44px; border-bottom:1px solid var(--border);
   }
-  .hero-split > *{ min-width:0; }
   .status-pill{
     display:inline-flex; align-items:center; gap:8px;
-    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
-    border:1px solid var(--border); border-radius:999px; padding:5px 12px;
-    margin-bottom:24px;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    border:1px solid var(--border); border-radius:999px; padding:5px 12px; margin-bottom:22px;
   }
-  .status-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
-  .hero h1{
-    font-family:var(--serif); font-weight:400; font-variant:small-caps;
-    font-size:clamp(2.4rem, 5.5vw, 3.4rem); margin:0 0 10px; letter-spacing:0.01em;
-  }
-  .rainbow-name{ color:var(--accent); } /* fallback if gradient text isn't supported */
-  @supports (background-clip:text) or (-webkit-background-clip:text){
-    .rainbow-name{
-      background:linear-gradient(90deg, #ff6b6b, #ffd93d, #7ee3c3, #4d96ff, #b980f0);
-      -webkit-background-clip:text; background-clip:text; color:transparent;
-    }
-  }
-  .hero .tagline{ color:var(--text-dim); font-family:var(--mono); font-size:.95rem; margin:0 0 22px; }
-  .hero p.lede{
-    max-width:60ch; color:var(--text-dim); font-size:1.05rem; line-height:1.55; margin:0 0 26px;
-  }
-  .hero .links{ display:flex; flex-wrap:wrap; gap:12px; }
-  .btn{
-    font-family:var(--mono); font-size:13px; border-radius:6px; padding:9px 16px;
-    border:1px solid var(--border); color:var(--text);
-  }
-  .btn.primary{ background:var(--accent); color:#0a0c10; border-color:var(--accent); font-weight:600; }
-  .btn.primary:hover{ text-decoration:none; opacity:.9; }
-  .btn:hover{ border-color:var(--accent-dim); text-decoration:none; }
+  .status-pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent-strong); }
+  .hero .byline{ font-family:var(--mono); font-size:.9rem; color:var(--text-faint); margin:0 0 12px; }
+  .hero .byline strong{ color:var(--text-dim); font-weight:600; }
+  .hero h1{ font-size:clamp(2.1rem, 4.6vw, 3.3rem); font-weight:600; margin:0 0 18px; letter-spacing:-0.015em; max-width:18ch; }
+  .hero p.lede{ max-width:58ch; color:var(--text-dim); font-size:1.1rem; margin:0 0 28px; }
 
-  /* Generic split layout (also used around Experience) */
-  .exp-split{
-    display:grid; grid-template-columns:1fr clamp(300px, 30vw, 380px); gap:40px; align-items:start;
-    grid-template-areas:
-      "exp  side"
-      "proj side";
+  /* Two doors */
+  .doors{ display:grid; gap:14px; }
+  .door{
+    display:block; background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
+    padding:20px; text-decoration:none; color:var(--text);
+    transition:border-color .15s ease, transform .15s ease;
   }
-  .exp-split > *{ min-width:0; }
-  .exp-main{ grid-area:exp; }
-  #projects{ grid-area:proj; }
-  .side-col{ grid-area:side; display:flex; flex-direction:column; gap:20px; }
+  .door:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .door .eyebrow{ font-family:var(--mono); font-size:12.5px; color:var(--accent-strong); text-transform:uppercase; letter-spacing:.08em; }
+  .door .door-title{ font-family:var(--display); font-size:1.25rem; margin:6px 0 6px; font-weight:600; color:var(--text); }
+  .door p{ margin:0 0 10px; color:var(--text-dim); font-size:.95rem; }
+  .door .go{ color:var(--accent); font-family:var(--mono); font-size:13.5px; }
 
-  /* Section shell */
-  section.block{ padding:48px 0; border-bottom:1px solid var(--border); }
-  section.block:first-of-type{ padding-top:44px; }
-  section.block:last-of-type{ border-bottom:none; }
-  .exp-split section.block{ padding-top:0; border-bottom:none; }
-  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:22px; }
-  .section-num{ font-family:var(--mono); color:var(--accent); font-size:13px; }
-  .section-head h2{ font-family:var(--serif); font-weight:400; font-size:1.7rem; margin:0; letter-spacing:-0.01em; }
-
-  /* Full-width stats row */
+  /* Stats */
   .stats-row{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:0;
     padding:32px 0; border-bottom:1px solid var(--border);
   }
-  .stat{
-    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
-    padding:18px; text-align:center;
-    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-  }
-  .stat:hover{ border-color:var(--accent-dim); transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.28); }
-  .stat .emoji{ font-size:1.2rem; margin-bottom:4px; }
-  .stat .num{ font-weight:700; font-size:1.7rem; color:var(--accent); line-height:1; transition:transform .15s ease; }
-  .stat:hover .num{ transform:scale(1.08); }
-  .stat .label{ font-family:var(--mono); font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em; margin-top:6px; }
+  .stat{ background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; }
+  .stat dd{ margin:0; font-weight:700; font-size:1.8rem; color:var(--accent-strong); line-height:1; font-family:var(--display); }
+  .stat dt{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); margin-top:8px; }
+  .stat{ display:flex; flex-direction:column-reverse; }
 
-  /* Sidebar cards */
-  .side-card{
-    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:20px;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .side-card:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
-  .side-label{
-    font-family:var(--mono); font-size:11px; color:var(--accent); font-weight:600;
-    text-transform:uppercase; letter-spacing:.08em; margin:0 0 14px;
-  }
-  .side-card p{ margin:0 0 10px; font-size:.9rem; color:var(--text-dim); }
-  .side-card p:last-child{ margin-bottom:0; }
+  /* Sections */
+  section.block{ padding:56px 0; border-bottom:1px solid var(--border); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:10px; }
+  .section-num{ font-family:var(--mono); color:var(--accent-strong); font-size:13px; }
+  .section-head h2{ font-weight:600; font-size:clamp(1.6rem, 3vw, 2rem); margin:0; letter-spacing:-0.01em; }
+  .section-intro{ max-width:66ch; color:var(--text-dim); margin:0 0 26px; font-size:1.02rem; }
 
-  .contact-list{ margin:0; display:grid; gap:12px; }
-  .contact-list dt{ font-family:var(--mono); font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; }
-  .contact-list dd{ margin:2px 0 0; font-size:.92rem; overflow-wrap:break-word; }
+  /* Offers */
+  .offer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .offer{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:22px;
+    display:flex; flex-direction:column;
+  }
+  .offer.lead{ border-color:var(--accent-line); }
+  .offer .tag{ font-family:var(--mono); font-size:12.5px; color:var(--accent-strong); margin:0 0 6px; }
+  .offer h3{ margin:0 0 8px; font-size:1.2rem; font-weight:600; }
+  .offer p{ margin:0 0 12px; color:var(--text-dim); font-size:.96rem; }
+  .offer dl{ margin:0 0 14px; display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:.93rem; }
+  .offer dt{ color:var(--text-faint); font-family:var(--mono); font-size:12.5px; padding-top:2px; }
+  .offer dd{ margin:0; color:var(--text-dim); }
+  .offer ul{ margin:0 0 14px; padding-left:18px; color:var(--text-dim); font-size:.93rem; }
+  .offer li{ margin-bottom:4px; }
+  .offer .price{ margin-top:auto; padding-top:12px; border-top:1px solid var(--border); font-family:var(--mono); font-size:.95rem; color:var(--text); }
+  .how{
+    margin-top:22px; background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
+    padding:18px 20px; color:var(--text-dim); font-size:.96rem;
+  }
+  .how h3{ margin:0 0 8px; color:var(--text); font-size:1.05rem; }
+  .how ol{ margin:0; padding-left:20px; }
+  .how li{ margin-bottom:4px; }
 
-  /* Services cards */
-  .services-intro{ max-width:66ch; color:var(--text-dim); margin:0 0 24px; }
-  .card-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
-  .card{
-    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:18px;
-    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  /* Work */
+  .work-split{ display:grid; grid-template-columns:minmax(0,1fr) clamp(280px, 30vw, 360px); gap:40px; align-items:start; }
+  .role-list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .role{ background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+  .role h3{ margin:0; font-size:1.05rem; font-weight:600; }
+  .role .meta{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); margin:2px 0 6px; }
+  .role p{ margin:0; color:var(--text-dim); font-size:.95rem; }
+  details.full{ margin-top:18px; }
+  details.full summary{
+    cursor:pointer; display:inline-flex; align-items:center; min-height:44px; padding:8px 16px;
+    border:1px solid var(--border); border-radius:6px; font-family:var(--mono); font-size:14px; color:var(--text);
   }
-  .card:hover{ border-color:var(--accent-dim); transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.28); }
-  .card h3{ margin:0 0 8px; font-size:.98rem; }
-  .card p{ margin:0; color:var(--text-dim); font-size:.9rem; }
-
-  /* Core Expertise: language/tool skill groups with leveling bars */
-  .skill-row{ display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; margin-bottom:12px; }
-  .skill-row:last-child{ margin-bottom:0; }
-  .skill-name{ font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap; }
-  .skill-track{ height:7px; border-radius:2px; background:var(--border); overflow:hidden; }
-  .skill-fill{
-    height:100%; border-radius:2px;
-    background:repeating-linear-gradient(90deg,
-      var(--accent) 0px, var(--accent) 5px,
-      transparent 5px, transparent 8px);
-    transition:filter .15s ease;
-  }
-  .skill-row:hover .skill-fill{ filter:brightness(1.25); }
-
-  /* Experience timeline */
-  .timeline{ position:relative; padding-left:28px; }
-  .timeline::before{
-    content:''; position:absolute; left:8px; top:4px; bottom:4px; width:2px;
-    background:var(--border); border-radius:1px;
-  }
-  .exp-item{
-    position:relative; margin-bottom:24px; padding:18px 20px;
-    background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
-    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-  }
-  .exp-item:last-child{ margin-bottom:0; }
-  .exp-item:hover{ border-color:var(--accent-dim); transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.28); }
-  .exp-item::before{
-    content:''; position:absolute; left:-24px; top:22px; width:10px; height:10px;
-    border-radius:50%; background:var(--bg); border:2px solid var(--accent);
-    transition:background .15s ease, transform .15s ease;
-  }
-  .exp-item:hover::before{ background:var(--accent); transform:scale(1.2); }
-  .exp-head{ display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
-  .exp-head h3{ margin:0; font-size:1.05rem; font-weight:700; }
-  .exp-meta{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
-  .exp-blurb{ margin:4px 0 0; font-size:.85rem; font-style:italic; color:var(--text-faint); }
-  .exp-item ul{ margin:8px 0 0; padding-left:18px; color:var(--text-dim); font-size:.92rem; }
+  details.full summary:hover{ border-color:var(--accent); }
+  details.full[open] summary{ margin-bottom:16px; }
+  .exp-item{ margin-bottom:18px; padding:18px 20px; background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; }
+  .exp-item h4{ margin:0; font-size:1rem; }
+  .exp-meta{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); }
+  .exp-blurb{ margin:6px 0 0; font-size:.9rem; color:var(--text-faint); }
+  .exp-item ul{ margin:8px 0 0; padding-left:18px; color:var(--text-dim); font-size:.93rem; }
   .exp-item li{ margin-bottom:4px; }
+  .work-tools{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  button.btn{ background:none; cursor:pointer; font:inherit; font-family:var(--mono); font-size:14px; }
 
-  /* Projects */
-  .project-list{ display:grid; gap:14px; }
-  .project{
-    display:flex; justify-content:space-between; align-items:baseline; gap:12px;
-    border:1px solid var(--border); border-radius:8px; padding:14px 18px;
-    background:var(--bg-raised);
-    transition:border-color .15s ease, transform .15s ease;
+  .sub-head{ font-size:1.2rem; font-weight:600; margin:36px 0 12px; }
+  .project-list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .project{ border:1px solid var(--border); border-radius:8px; padding:14px 18px; background:var(--bg-raised); }
+  .project h4{ margin:0 0 4px; font-size:1rem; }
+  .project p{ margin:0; color:var(--text-dim); font-size:.93rem; }
+
+  .side-col{ display:flex; flex-direction:column; gap:18px; }
+  .side-card{ background:var(--bg-raised); border:1px solid var(--border); border-radius:10px; padding:20px; }
+  .side-card h3{ font-family:var(--mono); font-size:12.5px; color:var(--accent-strong); font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin:0 0 12px; }
+  .side-card dl{ margin:0; display:grid; gap:10px; }
+  .side-card dt{ font-size:.9rem; color:var(--text); font-weight:600; }
+  .side-card dd{ margin:0; font-size:.9rem; color:var(--text-dim); }
+  .side-card p{ margin:0 0 10px; font-size:.92rem; color:var(--text-dim); }
+  .chips{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .chips li{ font-family:var(--mono); font-size:12.5px; color:var(--text-dim); border:1px solid var(--border); border-radius:999px; padding:3px 10px; }
+  .level{ font-size:.85rem; color:var(--text-faint); margin:0 0 6px; }
+
+  /* About */
+  .about p{ max-width:70ch; color:var(--text-dim); }
+
+  /* Contact */
+  .contact-grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; align-items:start; }
+  .contact-card{ background:var(--bg-raised); border:1px solid var(--accent-line); border-radius:12px; padding:26px; }
+  .contact-card h3{ margin:0 0 8px; font-size:1.35rem; }
+  .contact-card p{ color:var(--text-dim); margin:0 0 18px; }
+  .contact-list{ margin:0; display:grid; gap:14px; }
+  .contact-list dt{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); }
+  .contact-list dd{ margin:2px 0 0; overflow-wrap:break-word; }
+  .note{ font-size:.88rem; color:var(--text-faint); }
+  #copyEmailBtn{ margin-top:8px; display:flex; }
+
+
+
+  /* Color and motion: rainbow from the original site */
+  .site-header::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--rainbow); background-size:200% 100%; animation:rainbow-slide 12s linear infinite; }
+  .hero .byline .rainbow-name{ font-size:1.15rem; font-weight:700; color:var(--r3); }
+  @supports (background-clip:text) or (-webkit-background-clip:text){
+    .rainbow-name{ background:var(--rainbow); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent !important; animation:rainbow-slide 12s linear infinite; }
   }
-  .project:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
-  .project .name{ font-family:var(--mono); font-size:.92rem; overflow-wrap:anywhere; }
-  .project .desc{ color:var(--text-dim); font-size:.88rem; }
-
-  /* Summary block under Projects */
-  .summary-block{
-    margin-top:24px; background:var(--bg-raised); border:1px solid var(--border); border-radius:10px;
-    padding:20px; transition:border-color .15s ease, transform .15s ease;
+  @keyframes rainbow-slide{ to{ background-position:200% 0; } }
+  .hero-split{ position:relative; isolation:isolate; }
+  .hero-split::before{
+    content:""; position:absolute; inset:-40px -10vw 0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(40% 55% at 12% 20%, rgba(255,107,107,.10), transparent 70%),
+      radial-gradient(35% 50% at 55% 10%, rgba(255,217,61,.07), transparent 70%),
+      radial-gradient(40% 60% at 88% 35%, rgba(77,150,255,.11), transparent 70%),
+      radial-gradient(35% 50% at 70% 95%, rgba(185,128,240,.09), transparent 70%);
   }
-  .summary-block:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
-  .summary-block p{ margin:0; color:var(--text-dim); font-size:.95rem; }
-
-  footer{
-    padding:32px 0 60px; color:var(--text-faint); font-size:12.5px; font-family:var(--mono);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  /* One rainbow color per item, cycling */
+  .c1{ --c:var(--r1); } .c2{ --c:var(--r2); } .c3{ --c:var(--r3); } .c4{ --c:var(--r4); } .c5{ --c:var(--r5); }
+  .section-num{ color:var(--c, var(--accent-strong)); }
+  .stat dd{ color:var(--c, var(--accent-strong)); }
+  .offer, .door, .stat, .role, .project, .side-card, .exp-item, .how, .contact-card{
+    border-top:3px solid var(--c, var(--border));
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-
-  @media (max-width:860px){
-    .hero-split{ grid-template-columns:1fr; }
-    .exp-split{
-      grid-template-columns:1fr;
-      grid-template-areas:
-        "exp"
-        "proj"
-        "side";
-    }
+  .offer:hover, .door:hover, .stat:hover, .role:hover, .project:hover, .side-card:hover, .exp-item:hover, .how:hover, .contact-card:hover{
+    transform:translateY(-3px); border-color:var(--c, var(--accent));
+    box-shadow:0 10px 28px -12px var(--c, var(--accent)), 0 2px 0 rgba(0,0,0,.2);
   }
-
+  .offer .tag, .door .eyebrow{ color:var(--c, var(--accent-strong)); }
+  .chips li{ transition:border-color .15s ease, color .15s ease; }
+  .chips li:hover{ border-color:var(--c, var(--accent)); color:var(--text); }
+  .btn{ transition:border-color .15s ease, background .15s ease, transform .15s ease; }
+  .btn:hover{ transform:translateY(-1px); }
+  .site-nav a.active{ color:var(--text); box-shadow:inset 0 -2px 0 var(--r3); }
+  /* Scroll fade-in, only when the script has run, so the page reads fine without it */
+  .js-reveal .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .js-reveal .reveal.shown{ opacity:1; transform:none; }
+  @media (max-width:900px){
+    .hero-split, .work-split, .contact-grid{ grid-template-columns:minmax(0,1fr); }
+    .site-nav ul{ justify-content:flex-start; }
+  }
   @media (max-width:640px){
-    .utility-bar .inner{ justify-content:center; flex-wrap:wrap; }
-    .hero-split{ padding:40px 0 32px; }
-    .stats-row{ grid-template-columns:repeat(2,1fr); }
-    footer{ flex-direction:column; }
-    .project{ flex-direction:column; align-items:flex-start; }
-    .btn{ padding:10px 16px; }
+    html{ scroll-padding-top:120px; }
+    .site-header .inner{ flex-wrap:wrap; gap:4px; padding:8px 16px; }
+    .site-nav{ flex-basis:100%; }
+    .hero-split{ padding:36px 0 32px; }
+    .stats-row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-
   @media (max-width:400px){
     main{ padding:0 16px; }
-    .hero h1{ font-size:2rem; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+    .door:hover, .offer:hover, .stat:hover, .role:hover, .project:hover, .side-card:hover, .exp-item:hover, .how:hover, .contact-card:hover, .btn:hover{ transform:none; }
+    .js-reveal .reveal{ opacity:1; transform:none; }
   }
 
   @media print{
     @page{ margin:0.5in; }
-    .utility-bar{ display:none; }
-    body{ background:#fff; color:#111; font-size:13px; line-height:1.35; overflow-x:visible; }
-    .hero-split, section.block{ border-color:#ccc; }
-    a{ color:#111; text-decoration:underline; }
-    .side-card, .card, .project, .exp-item, .stat, .summary-block{ background:#fff; border-color:#ccc; }
-    .rainbow-name{ background:none; -webkit-background-clip:unset; background-clip:unset; color:#0d6b53; }
-    .skill-fill, .status-pill .dot{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .side-card, .card, .exp-item, .stat, .project, .summary-block{ break-inside:avoid; page-break-inside:avoid; }
-    .hero-split, .exp-split{ grid-template-columns:1fr 210px; gap:16px; }
-    .exp-split{
-      grid-template-areas:
-        "exp side"
-        "exp proj";
-    }
-    .hero h1{ font-size:1.9rem; }
-    .section-head h2{ font-size:1.25rem; }
-    section.block{ padding:10px 0; }
-    section.block:first-of-type{ padding-top:8px; }
-    .hero-split{ padding:8px 0; }
-    .stats-row{ padding:10px 0; gap:8px; }
-    .side-col{ gap:8px; }
-    .side-card{ padding:8px 10px; }
-    .skill-row{ margin-bottom:3px; gap:8px; }
-    .card{ padding:10px; }
-    .card-grid{ gap:8px; }
-    .exp-item{ padding:10px 12px; margin-bottom:8px; }
-    .exp-item ul{ margin-top:5px; }
-    .exp-item li{ margin-bottom:2px; }
-    .exp-blurb{ margin-top:2px; }
-    .project-list{ gap:6px; }
-    .project{ padding:8px 10px; flex-direction:column; align-items:flex-start; gap:2px; }
-    .summary-block{ padding:10px; margin-top:10px; }
-    .section-head{ margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
-    .services-intro{ break-after:avoid; page-break-after:avoid; }
-    .built-with{ display:none; }
-    .timeline::before, .exp-item::before{ border-color:#111; background:#fff; }
+    .site-header, .doors, .work-tools, .skip-link, details.full summary, #contact .btn-row{ display:none; }
+    body{ background:#fff; color:#111; font-size:12.5px; line-height:1.4; overflow-x:visible; }
+    a{ color:#111; }
+    .hero h1{ font-size:1.6rem; }
+    .hero p.lede, .section-intro, .offer p, .offer dd, .role p, .exp-item ul, .side-card dd, .side-card p, .about p, .contact-card p{ color:#222; }
+    .exp-meta, .role .meta, .stat dt, .offer dt, .note, .hero .byline{ color:#444; }
+    .stat dd, .section-num, .offer .tag, .side-card h3{ color:#7a4a00; }
+    .hero-split, section.block, .stats-row{ border-color:#ccc; padding:12px 0; }
+    .offer, .role, .exp-item, .project, .side-card, .stat, .contact-card, .how{ background:#fff; border-color:#ccc; break-inside:avoid; }
+    .hero-split{ grid-template-columns:1fr; }
+    [data-todo]{ outline:none; }
+    .rainbow-name{ background:none !important; color:#111 !important; }
+    .site-header::after, .hero-split::before{ display:none; }
+    .js-reveal .reveal{ opacity:1; transform:none; }
   }
 </style>
 </head>
@@ -306,258 +339,447 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="utility-bar">
+<header class="site-header">
   <div class="inner">
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
-    <button type="button" id="copyEmailBtn">Copy email</button>
+    <a class="brand" href="#top" aria-label="Consult Rah, back to top">
+      <img src="assets/logo-horizontal-dark.svg" alt="Consult Rah" width="254" height="72">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#consulting">Consulting</a></li>
+        <li><a href="#coaching">Coaching</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="#contact">Book a call</a></li>
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
 
 <main id="main">
 
-  <!-- HERO + CONTACT -->
-  <div class="hero-split">
+  <!-- HERO -->
+  <div class="hero-split" id="top">
     <div class="hero">
-      <div class="status-pill"><span class="dot"></span> Available for select engagements</div>
-      <h1><span class="rainbow-name">Rah</span> A. McRae</h1>
-      <p class="tagline">Senior Analytics Engineer · Independent Consultant · Creative Technologist</p>
+      <div class="status-pill"><span class="dot" aria-hidden="true"></span> Accepting a limited number of engagements</div>
+      <p class="byline"><strong class="rainbow-name">Rah A. McRae</strong> · Senior Analytics Engineer · Consult Rah</p>
+      <h1>Data models and pipelines your business can rely on.</h1>
       <p class="lede">
-        5+ years in data transformation, warehousing, and orchestration — turning raw data into models and
-        semantic layers teams can trust. Senior Analytics Engineer at Fetch. Independent consultant as Consult
-        Rah.
+        I design data models, metrics and orchestrated pipelines that stay accurate as your business grows,
+        on the stack you already run. I also coach professionals building careers in data.
       </p>
-      <div class="links">
-        <a class="btn primary" href="mailto:consultrah@duck.com">Email me</a>
-        <a class="btn" href="https://github.com/rahmcrae" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/ramcrae/" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="btn-row">
+        <a class="btn primary" href="#contact">Book an intro call</a>
+        <a class="btn" href="#consulting">View services</a>
       </div>
     </div>
 
-    <div class="side-card">
-      <div class="side-label">📇 Contact</div>
-      <dl class="contact-list">
-        <dt>📧 Email</dt>
-        <dd><a href="mailto:consultrah@duck.com">consultrah@duck.com</a></dd>
-        <dt>🐙 GitHub</dt>
-        <dd><a href="https://github.com/rahmcrae" target="_blank" rel="noopener">github.com/rahmcrae</a></dd>
-        <dt>💼 LinkedIn</dt>
-        <dd><a href="https://www.linkedin.com/in/ramcrae/" target="_blank" rel="noopener">linkedin.com/in/ramcrae</a></dd>
-        <dt>📍 Location</dt>
-        <dd>New York · Remote · ET</dd>
-      </dl>
+    <div class="doors">
+      <a class="door c1" href="#consulting">
+        <span class="eyebrow">For data teams</span>
+        <p class="door-title">Data modeling and orchestration</p>
+        <p>Assessments, focused builds and ongoing senior support.</p>
+        <span class="go">View consulting <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="door c2" href="#coaching">
+        <span class="eyebrow">For data professionals</span>
+        <p class="door-title">Career coaching</p>
+        <p>Resume, interview and career strategy from a former data analytics instructor.</p>
+        <span class="go">View coaching <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </div>
 
-  <!-- STATS ROW -->
-  <div class="stats-row">
-    <div class="stat"><div class="emoji">📅</div><div class="num">15+</div><div class="label">Years Experience</div></div>
-    <div class="stat"><div class="emoji">📊</div><div class="num">5+</div><div class="label">Yrs Analytics Eng.</div></div>
-    <div class="stat"><div class="emoji">🧑🏽‍🏫</div><div class="num">4+</div><div class="label">Yrs Teaching &amp; Coaching</div></div>
-    <div class="stat"><div class="emoji">🏅</div><div class="num">4</div><div class="label">Certifications</div></div>
-  </div>
+  <!-- STATS: each figure matches the timeline in Work -->
+  <dl class="stats-row" aria-label="At a glance">
+    <div class="stat c1"><dt>years in data</dt><dd>9+</dd></div>
+    <div class="stat c2"><dt>years in analytics engineering</dt><dd>5+</dd></div>
+    <div class="stat c3"><dt>years teaching data analytics</dt><dd>3+</dd></div>
+    <div class="stat c4"><dt>daily active users supported</dt><dd>12M+</dd></div>
+  </dl>
 
-  <!-- 01 ABOUT -->
-  <section class="block" id="about">
-    <div class="section-head"><span class="section-num">01</span><h2>🙋🏽 About</h2></div>
-    <p>
-      Rah is a multi-disciplinary data professional — inquisitive about, and skilled in, using technology to
-      build data-driven solutions. Born and raised in Brooklyn, NY, and coming from a family of educators, Rah
-      holds a B.Sc. in Finance &amp; International Business from Binghamton University School of Management.
-      Today, Rah is a Senior Analytics Engineer at Fetch, and an independent consultant as Consult Rah, with
-      several years as an Executive Career Coach and Senior Data Analytics Instructor within the COOP
-      community.
+  <!-- 01 CONSULTING -->
+  <section class="block" id="consulting" aria-labelledby="consulting-h">
+    <div class="section-head"><span class="section-num c1" aria-hidden="true">01</span><h2 id="consulting-h">Consulting</h2></div>
+    <p class="section-intro">
+      Platform-agnostic support for data modeling and orchestration. The same principles apply whatever
+      warehouse, transformation framework or scheduler your team uses.
     </p>
-    <p>
-      Three things define how Rah works: resilience — treating obstacles as a chance to grow rather than a
-      setback; a genuine enthusiasm for learning that keeps them a perpetual student; and a synergistic,
-      collaborative style built on listening and empathy. Off the clock: creative-technology pursuits, the
-      outdoors, community building, traveling, and being a parent to two cats and a Yorkie.
-    </p>
-  </section>
 
-  <!-- 02 SERVICES -->
-  <section class="block" id="services">
-    <div class="section-head"><span class="section-num">02</span><h2>🧰 Services</h2></div>
-    <p class="services-intro">
-      Full-time at Fetch. Available for a limited number of independent engagements each year.
-    </p>
-    <div class="card-grid">
-      <div class="card">
-        <h3>🗂️ Analytics Engineering &amp; Data Modeling</h3>
-        <p>Data modeling, pipeline orchestration, and dashboards on dbt, Snowflake, and Airflow — raw source to a number a team can trust.</p>
-      </div>
-      <div class="card">
-        <h3>🧠 Semantic Layer &amp; AI Enablement</h3>
-        <p>One metrics definition, enforced everywhere, so a dashboard and an AI agent return the same number. What makes AI-assisted analytics safe to ship.</p>
-      </div>
-      <div class="card">
-        <h3>🧭 Data &amp; IT Strategy</h3>
-        <p>Roadmapping and tooling decisions for teams that know something's broken but not what to fix first.</p>
-      </div>
-      <div class="card">
-        <h3>🎤 Coaching &amp; Speaking</h3>
-        <p>Career coaching, resume and interview prep, and speaking on leadership and career development — for students and career-changers moving into data.</p>
-      </div>
+    <div class="offer-grid">
+      <article class="offer lead c5">
+        <p class="tag">Start here · 60 minutes</p>
+        <h3>Data Strategy Session</h3>
+        <p>A focused working session on one modeling, pipeline or reporting question.</p>
+        <dl>
+          <dt>Best for</dt><dd>Solo founders and small teams with a specific data question</dd>
+          <dt>Deliverables</dt><dd>Written summary and recommended next steps</dd>
+        </dl>
+        <p class="price">$200</p>
+      </article>
+
+      <article class="offer c1">
+        <p class="tag">2 weeks · fixed scope</p>
+        <h3>Data Platform Assessment</h3>
+        <p>A structured review of your data models, testing, orchestration and warehouse spend.</p>
+        <dl>
+          <dt>Best for</dt><dd>Teams facing conflicting numbers, slow pipelines or rising compute costs</dd>
+          <dt>Deliverables</dt><dd>Findings report, prioritized roadmap and executive readout</dd>
+        </dl>
+        <p class="price">From $1,500</p>
+      </article>
+
+      <article class="offer c2">
+        <p class="tag">4 to 6 weeks</p>
+        <h3>Modeling and Orchestration Build</h3>
+        <p>Design and implementation of a scalable data model, governed metrics and reliable, scheduled pipelines.</p>
+        <dl>
+          <dt>Best for</dt><dd>Teams rebuilding core models or standardizing business logic</dd>
+          <dt>Deliverables</dt><dd>Production-ready models, metric definitions, tests and documentation</dd>
+        </dl>
+        <p class="price">From $4,500</p>
+      </article>
+
+      <article class="offer c3">
+        <p class="tag">Monthly retainer · up to 16 hours</p>
+        <h3>Fractional Analytics Engineering</h3>
+        <p>Senior guidance on architecture, code quality and team practices, without a full-time hire.</p>
+        <dl>
+          <dt>Best for</dt><dd>Small data teams that need senior oversight</dd>
+          <dt>Deliverables</dt><dd>Code reviews, architecture guidance and a monthly roadmap review</dd>
+        </dl>
+        <p class="price">$2,000 per month</p>
+      </article>
+    </div>
+
+    <div class="how c4">
+      <h3>How engagements work</h3>
+      <ol>
+        <li>Introductory call to confirm goals and fit.</li>
+        <li>Written proposal with scope, timeline and fees.</li>
+        <li>Delivery runs alongside my full-time role, primarily asynchronous with scheduled working sessions.</li>
+      </ol>
     </div>
   </section>
 
-  <!-- 03 EXPERIENCE + sidebar -->
-  <div class="exp-split">
-    <div class="exp-main">
-      <section class="block" id="experience">
-        <div class="section-head"><span class="section-num">03</span><h2>💼 Experience</h2></div>
-        <div class="timeline">
-          <div class="exp-item">
-            <div class="exp-head">
-              <h3>📈 Fetch</h3>
-              <span class="exp-meta">Senior Analytics Engineer · Aug 2020 – Present · NYC Metro / Remote</span>
-            </div>
-            <p class="exp-blurb">"America's Rewards App" — users earn points shopping, scanning receipts, and playing games across 600+ brands, redeemable for gift cards.</p>
+  <!--
+    PROOF: shown once you have real, shareable quotes and case studies.
+    Move the contents of this template into a <section class="block" id="proof"> above #coaching.
+    Use only work you're free to share, check your employer's rules before using any Fetch details,
+    and get each person's permission (name and role) before posting their quote.
+  -->
+  <template id="tpl-proof">
+    <section class="block" id="proof" aria-labelledby="proof-h">
+      <div class="section-head"><span class="section-num c2" aria-hidden="true">02</span><h2 id="proof-h">Recent work</h2></div>
+      <div class="offer-grid">
+        <article class="offer c4">
+          <p class="tag">Case study</p>
+          <h3>[One-line result, such as: one revenue number across 14 dashboards]</h3>
+          <dl>
+            <dt>Problem</dt><dd>[What the team couldn't trust or couldn't ship]</dd>
+            <dt>What I did</dt><dd>[Two or three concrete steps, with the tools]</dd>
+            <dt>Result</dt><dd>[One measured change: hours saved, cost cut, a metric everyone agrees on]</dd>
+          </dl>
+        </article>
+        <article class="offer c5">
+          <p class="tag">In their words</p>
+          <blockquote><p>"[Two-sentence quote, used with permission]"</p></blockquote>
+          <p class="note">[Name], [role], [company or programme]</p>
+        </article>
+      </div>
+    </section>
+  </template>
+
+  <!-- 02 COACHING -->
+  <section class="block" id="coaching" aria-labelledby="coaching-h">
+    <div class="section-head"><span class="section-num c3" aria-hidden="true">02</span><h2 id="coaching-h">Career coaching</h2></div>
+    <p class="section-intro">
+      For career changers entering data and analysts preparing for their next role, drawing on three years
+      teaching data analytics and coaching cohorts at COOP.
+    </p>
+
+    <div class="offer-grid">
+      <article class="offer lead c1">
+        <p class="tag">3 sessions over 3 weeks</p>
+        <h3>Resume and Interview Sprint</h3>
+        <ul>
+          <li>Resume rewrite with measurable results</li>
+          <li>Prepared stories for behavioral interviews</li>
+          <li>Mock interview with written feedback</li>
+        </ul>
+        <p class="price">$450</p>
+      </article>
+
+      <article class="offer c2">
+        <p class="tag">Schools, bootcamps and teams</p>
+        <h3>Talks and Workshops</h3>
+        <p>Sessions on career development and leadership for aspiring data professionals and the teams that hire them.</p>
+        <p class="price">Priced per event</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 WORK -->
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="section-head"><span class="section-num c4" aria-hidden="true">03</span><h2 id="work-h">Work</h2></div>
+    <p class="section-intro">Selected experience. The full résumé is available below.</p>
+
+    <div class="work-split">
+      <div>
+        <ul class="role-list">
+          <li class="role c1">
+            <h3>Fetch · Senior Analytics Engineer</h3>
+            <p class="meta">Aug 2020 to now · NYC metro, remote</p>
+            <p>Lead data modeling and orchestration for a platform with 12M+ daily active users; reduced batch processing costs by $300 a day.</p>
+          </li>
+          <li class="role c2">
+            <h3>COOP · Senior Data Analytics Instructor and Executive Career Coach</h3>
+            <p class="meta">2018 to 2021 · New York</p>
+            <p>Taught SQL, Excel, Tableau, Power BI and Python to career changers; designed curriculum and led coaching across cohorts.</p>
+          </li>
+          <li class="role c3">
+            <h3>MediaCom · Senior Analyst, Business Science and Analytics</h3>
+            <p class="meta">Mar 2019 to Aug 2020 · New York</p>
+            <p>Built multi-channel data pipelines and automated reporting for the MARS account.</p>
+          </li>
+          <li class="role c4">
+            <h3>Microsoft Advertising · Account Strategist (contractor)</h3>
+            <p class="meta">Apr 2018 to Mar 2019 · New York</p>
+            <p>Built Power BI dashboards for sales pitches; the team beat its Q1 2019 revenue quota.</p>
+          </li>
+          <li class="role c5">
+            <h3>Havas · Analyst, Marketing Science and Data Consulting</h3>
+            <p class="meta">Aug 2017 to Apr 2018 · New York</p>
+            <p>Marketing science and data consulting for the LVMH account.</p>
+          </li>
+        </ul>
+
+        <details class="full" id="full-experience">
+          <summary>Show full experience</summary>
+          <div class="exp-item c1">
+            <h4>Fetch</h4>
+            <span class="exp-meta">Senior Analytics Engineer · Aug 2020 to now · NYC metro, remote</span>
+            <p class="exp-blurb">"America's Rewards App": users earn points shopping, scanning receipts and playing games across 600+ brands, redeemable for gift cards.</p>
             <ul>
-              <li>Progressed Data Analyst → Senior Analytics Engineer over 5+ years. Own dbt/Snowflake data modeling and Airflow orchestration for a platform serving 12M+ daily active users, plus real-time pipelines on Kafka and Apache Flink for low-latency event streaming.</li>
-              <li>Cut batch processing costs by $300/day and infrastructure deploy time via Terraform (20+ repeatable deployments). Automated data quality testing (dbt tests, custom SQL) cut incident response time ~20%.</li>
+              <li>Progressed from Data Analyst to Senior Analytics Engineer. Own dbt and Snowflake data modeling and Airflow orchestration for a platform serving 12M+ daily active users, plus real-time pipelines on Kafka and Apache Flink for low-latency event streaming.</li>
+              <li>Cut batch processing costs by $300 a day and infrastructure deploy time via Terraform (20+ repeatable deployments). Automated data quality testing (dbt tests, custom SQL) cut incident response time about 20%.</li>
               <li>Ship dashboards and reporting (Grafana, Tableau) that partner and revenue teams check daily. Led cross-team data model standardization, aligning business logic and metric definitions org-wide.</li>
             </ul>
           </div>
-          <div class="exp-item">
-            <div class="exp-head">
-              <h3>🧑🏽‍🏫 COOP</h3>
-              <span class="exp-meta">Senior Data Analytics Instructor &amp; Executive Career Coach · 2018 – 2021 · New York</span>
-            </div>
-            <p class="exp-blurb">A nonprofit fellowship equipping first-generation and low-income college grads with the skills and connections for careers in data, marketing, and finance.</p>
+          <div class="exp-item c2">
+            <h4>COOP</h4>
+            <span class="exp-meta">Senior Data Analytics Instructor and Executive Career Coach · 2018 to 2021 · New York</span>
+            <p class="exp-blurb">A nonprofit fellowship equipping first-generation and low-income college grads with the skills and connections for careers in data, marketing and finance.</p>
             <ul>
-              <li>Taught SQL, Excel, Tableau, Power BI, and Python to career-changers moving into data analytics. Instructor → Senior Instructor → Executive Coach.</li>
+              <li>Taught SQL, Excel, Tableau, Power BI and Python to career changers moving into data analytics. Instructor, then Senior Instructor, then Executive Coach.</li>
               <li>Designed curriculum. Led career coaching and project management across multiple cohorts.</li>
             </ul>
           </div>
-          <div class="exp-item">
-            <div class="exp-head">
-              <h3>📣 MediaCom</h3>
-              <span class="exp-meta">Senior Analyst, Business Science &amp; Analytics · Mar 2019 – Aug 2020 · New York</span>
-            </div>
+          <div class="exp-item c3">
+            <h4>MediaCom</h4>
+            <span class="exp-meta">Senior Analyst, Business Science and Analytics · Mar 2019 to Aug 2020 · New York</span>
             <p class="exp-blurb">A global media agency under WPP/GroupM (since merged into EssenceMediacom), managing ad buying and marketing science for global brands.</p>
             <ul>
-              <li>Engineered end-to-end data pipelines integrating multi-channel sources — display, online video, search, e-commerce, social, and programmatic — for the MARS account (Temptations, IAMS, Sheba).</li>
-              <li>Automated reporting and analysis workflows with Alteryx, Microsoft SQL Server, and Tableau, turning insights into campaign optimization recommendations across channels.</li>
+              <li>Engineered end-to-end data pipelines integrating multi-channel sources (display, online video, search, e-commerce, social and programmatic) for the MARS account (Temptations, IAMS, Sheba).</li>
+              <li>Automated reporting and analysis workflows with Alteryx, Microsoft SQL Server and Tableau, turning insights into campaign optimization recommendations across channels.</li>
             </ul>
           </div>
-          <div class="exp-item">
-            <div class="exp-head">
-              <h3>📣 Microsoft Advertising</h3>
-              <span class="exp-meta">Account Strategist (Contractor) · Apr 2018 – Mar 2019 · New York</span>
-            </div>
-            <p class="exp-blurb">Microsoft's digital advertising platform — search, display, and video ads across the Microsoft Advertising Network (formerly Bing Ads).</p>
+          <div class="exp-item c4">
+            <h4>Microsoft Advertising</h4>
+            <span class="exp-meta">Account Strategist (Contractor) · Apr 2018 to Mar 2019 · New York</span>
+            <p class="exp-blurb">Microsoft's digital advertising platform: search, display and video ads across the Microsoft Advertising Network (formerly Bing Ads).</p>
             <ul>
-              <li>Built interactive dashboards (DAX, Azure, Power BI) that powered sales pitches and improved client engagement across pharma, retail, banking, and auto verticals.</li>
-              <li>Monitored account health for top-tier clients across ~5 verticals; optimization insights contributed to the team exceeding its Q1 2019 revenue quota.</li>
+              <li>Built interactive dashboards (DAX, Azure, Power BI) that powered sales pitches and improved client engagement across pharma, retail, banking and auto verticals.</li>
+              <li>Monitored account health for top-tier clients across about 5 verticals; optimization insights contributed to the team exceeding its Q1 2019 revenue quota.</li>
             </ul>
           </div>
-          <div class="exp-item">
-            <div class="exp-head">
-              <h3>📣 Havas</h3>
-              <span class="exp-meta">Analyst, Marketing Science &amp; Data Consulting · Aug 2017 – Apr 2018 · New York</span>
-            </div>
-            <p class="exp-blurb">A global communications and marketing services group, spanning creative, media, and data consulting for brands worldwide.</p>
+          <div class="exp-item c5">
+            <h4>Havas</h4>
+            <span class="exp-meta">Analyst, Marketing Science and Data Consulting · Aug 2017 to Apr 2018 · New York</span>
+            <p class="exp-blurb">A global communications and marketing services group, spanning creative, media and data consulting for brands worldwide.</p>
             <ul>
-              <li>Supported the LVMH account — BVLGARI, Moët &amp; Chandon, Veuve Clicquot, Celine, Loewe, Marc Jacobs, Kenzo — on marketing science and data consulting engagements.</li>
+              <li>Supported the LVMH account (BVLGARI, Moët &amp; Chandon, Veuve Clicquot, Celine, Loewe, Marc Jacobs, Kenzo) on marketing science and data consulting engagements.</li>
             </ul>
           </div>
-        </div>
-      </section>
-    </div>
+        </details>
 
-    <section class="block" id="projects">
-      <div class="section-head"><span class="section-num">04</span><h2>🗃️ Selected Projects</h2></div>
-      <div class="project-list">
-        <div class="project">
-          <span class="name">🔗 <a href="https://github.com/rahmcrae/finance-data-project-1" target="_blank" rel="noopener">finance-data-project-1</a></span>
-          <span class="desc">Financial data ingestion pipeline from API via Airflow.</span>
+        <div class="work-tools">
+          <button type="button" class="btn" id="printBtn">Print or save résumé as PDF</button>
         </div>
-        <div class="project">
-          <span class="name">🔗 <a href="https://github.com/rahmcrae/analytics_engineer_porfolio_project_1" target="_blank" rel="noopener">analytics_engineer_porfolio_project_1</a></span>
-          <span class="desc">Ingestion pipeline from API to S3.</span>
-        </div>
+
+        <h3 class="sub-head">Selected projects</h3>
+        <ul class="project-list">
+          <li class="project c1">
+            <h4><a href="https://github.com/rahmcrae/analytics_engineer_porfolio_project_1">Census data ingestion pipeline</a></h4>
+            <p>Containerized Python app that pulls US Census data from the API into S3, ready for downstream models. Docker, Poetry, AWS.</p>
+          </li>
+          <li class="project c2">
+            <h4><a href="https://github.com/rahmcrae/finance-data-project-1">Financial engineering AI</a></h4>
+            <p>Modular market data ingestion and analysis with an agent-based pipeline and AI summaries, monitored with OpenTelemetry and Prometheus. Docker.</p>
+          </li>
+        </ul>
       </div>
-      <div class="summary-block">
-        <p>
-          🧾 <strong>Summary:</strong> Senior Analytics Engineer with 15+ years in data, 5+ specifically in
-          analytics engineering — data transformation, warehousing, orchestration, semantic layers, and the
-          AI-ready foundations that sit under them. Also an independent consultant, a former data analytics
-          instructor, and a mostly-willing employee of two cats and a Yorkie.
-        </p>
+
+      <aside class="side-col" aria-label="Skills and education">
+        <div class="side-card c1">
+          <h3>Tools I use daily</h3>
+          <ul class="chips"><li>SQL</li><li>dbt</li><li>Snowflake</li><li>Airflow</li><li>Tableau</li></ul>
+          <p class="level">Strong</p>
+          <ul class="chips"><li>Python</li><li>AWS</li><li>Power BI</li><li>Grafana</li></ul>
+          <p class="level">Working knowledge</p>
+          <ul class="chips"><li>Alteryx</li><li>Hex</li><li>HTML</li><li>CSS</li></ul>
+          <p class="level">Learning</p>
+          <ul class="chips"><li>JavaScript</li><li>Go</li></ul>
+        </div>
+        <div class="side-card c2">
+          <h3>Strengths</h3>
+          <ul class="chips"><li>Data modeling</li><li>Orchestration</li><li>Metrics layers</li><li>Data quality</li><li>Stakeholder communication</li></ul>
+        </div>
+        <div class="side-card c3">
+          <h3>Education</h3>
+          <dl>
+            <dt>Binghamton University School of Management</dt>
+            <dd>B.Sc., Finance and International Business · 2012 to 2016</dd>
+            <dt>Lancaster University</dt>
+            <dd>International Business (exchange) · 2015</dd>
+            <dt>General Assembly</dt>
+            <dd>Data Analytics · 2017</dd>
+            <dt>General Assembly</dt>
+            <dd>Data Science · 2020</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 04 ABOUT (first person, to match the buttons) -->
+  <section class="block about" id="about" aria-labelledby="about-h">
+    <div class="section-head"><span class="section-num c5" aria-hidden="true">04</span><h2 id="about-h">About</h2></div>
+    <p>
+      I'm a Senior Analytics Engineer at Fetch and the founder of Consult Rah. Before that, I spent several
+      years as a Senior Data Analytics Instructor and Executive Career Coach at COOP. I hold a B.Sc. in Finance
+      and International Business from Binghamton University.
+    </p>
+    <p>
+      I'm a Brooklyn native from a family of educators, and I bring that same focus on clarity and
+      collaboration to every engagement. Outside of client work, I build creative technology projects.
+    </p>
+  </section>
+
+  <!--
+    RESOURCES: shown once the first free download from the content library is ready.
+    Move the contents of this template into the page above #contact, and point the button at a hosted
+    product page (Gumroad, Lemon Squeezy or Stripe Payment Links all work on a static site).
+  -->
+  <template id="tpl-resources">
+    <section class="block" id="resources" aria-labelledby="resources-h">
+      <div class="section-head"><span class="section-num c1" aria-hidden="true">05</span><h2 id="resources-h">Free resources</h2></div>
+      <div class="offer-grid">
+        <article class="offer c3">
+          <p class="tag">Free</p>
+          <h3>[Resource name, such as: dbt Data Quality Test Checklist]</h3>
+          <p>[One sentence on what it is and who it's for.]</p>
+          <p><a class="btn" href="[hosted product page]">Get the checklist</a></p>
+        </article>
       </div>
     </section>
+  </template>
 
-    <aside class="side-col">
-      <div class="side-card">
-        <div class="side-label">🎓 Education</div>
+  <!-- 05 CONTACT -->
+  <section class="block" id="contact" aria-labelledby="contact-h">
+    <div class="section-head"><span class="section-num c2" aria-hidden="true">05</span><h2 id="contact-h">Contact</h2></div>
+    <div class="contact-grid">
+      <div class="contact-card c3">
+        <h3>Book a free 20-minute intro call</h3>
+        <p>We'll discuss your goals and whether an engagement is the right fit. No preparation required.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://cal.com/consult-rah/consulting-intro">Book a consulting call</a>
+          <a class="btn" href="https://cal.com/consult-rah/coaching-intro">Book a coaching call</a>
+        </div>
+      </div>
+
+      <div class="side-card c4">
+        <h3>Direct contact</h3>
         <dl class="contact-list">
-          <dt>Binghamton University School of Management</dt>
-          <dd>B.Sc., Finance &amp; International Business · 2012 – 2016</dd>
-          <dt>Lancaster University</dt>
-          <dd>International Business (exchange) · 2015</dd>
-          <dt>General Assembly</dt>
-          <dd>Data Analytics · 2017</dd>
-          <dt>General Assembly</dt>
-          <dd>Data Science · 2020</dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:consultrah@duck.com">consultrah@duck.com</a>
+            <button type="button" class="btn" id="copyEmailBtn" data-email="consultrah@duck.com">Copy email</button></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/ramcrae/">linkedin.com/in/ramcrae</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/rahmcrae">github.com/rahmcrae</a></dd>
+          <dt>Location</dt>
+          <dd>New York · remote · Eastern Time</dd>
         </dl>
       </div>
-
-      <div class="side-card">
-        <div class="side-label">💻 Programming Languages</div>
-        <div class="skill-row"><span class="skill-name">CSS</span><div class="skill-track"><div class="skill-fill" style="width:50%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Go</span><div class="skill-track"><div class="skill-fill" style="width:35%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">HTML</span><div class="skill-track"><div class="skill-fill" style="width:55%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">JavaScript</span><div class="skill-track"><div class="skill-fill" style="width:45%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Python</span><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-track"><div class="skill-fill" style="width:95%"></div></div></div>
-      </div>
-
-      <div class="side-card">
-        <div class="side-label">🛠️ Tools &amp; Platforms</div>
-        <div class="skill-row"><span class="skill-name">Airflow</span><div class="skill-track"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Alteryx</span><div class="skill-track"><div class="skill-fill" style="width:60%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">AWS</span><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">dbt</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Grafana</span><div class="skill-track"><div class="skill-fill" style="width:75%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Hex</span><div class="skill-track"><div class="skill-fill" style="width:60%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Power BI</span><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Snowflake</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Tableau</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-      </div>
-
-      <div class="side-card">
-        <div class="side-label">🧩 Skills</div>
-        <div class="skill-row"><span class="skill-name">AI Enablement</span><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Communication</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Data Modeling</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Problem Solving</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Semantic Layer</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-      </div>
-    </aside>
-  </div>
-
-  <footer>
-    <span>© <span id="year"></span> Rah A. McRae</span>
-    <span class="built-with">Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</span>
-  </footer>
+    </div>
+  </section>
 
 </main>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
 
+<script>
+  // Copy email: reads the address from the button so it lives in one place.
   const copyBtn = document.getElementById('copyEmailBtn');
   copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
     try {
-      await navigator.clipboard.writeText('consultrah@duck.com');
+      await navigator.clipboard.writeText(email);
       const original = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
+      copyBtn.textContent = 'Copied';
       setTimeout(() => { copyBtn.textContent = original; }, 1500);
     } catch (e) {
-      window.location.href = 'mailto:consultrah@duck.com';
+      window.location.href = 'mailto:' + email;
     }
   });
+
+  // Print the full résumé: open the experience details while printing, then restore.
+  const full = document.getElementById('full-experience');
+  let wasOpen = false;
+  window.addEventListener('beforeprint', () => { wasOpen = full.open; full.open = true; });
+  window.addEventListener('afterprint', () => { full.open = wasOpen; });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  // Color and motion. Everything below is optional polish; the page works without it.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !calm) {
+    // Fade sections and cards in as they scroll into view.
+    document.documentElement.classList.add('js-reveal');
+    const revealer = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('shown'); revealer.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('section.block, .stats-row, .doors').forEach((el) => { el.classList.add('reveal'); revealer.observe(el); });
+
+    // Count the stats up from zero the first time they appear.
+    const counter = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        counter.unobserve(e.target);
+        const m = e.target.textContent.match(/^(\d+)(.*)$/);
+        if (!m) continue;
+        const end = +m[1], rest = m[2], start = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - start) / 900);
+          e.target.textContent = Math.round(end * (1 - (1 - k) ** 3)) + rest;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stat dd').forEach((el) => counter.observe(el));
+  }
+
+  // Underline the menu link for the section on screen.
+  if ('IntersectionObserver' in window) {
+    const links = new Map([...document.querySelectorAll('.site-nav a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const a = links.get(e.target.id);
+        if (a && e.isIntersecting) { links.forEach((x) => x.classList.remove('active')); a.classList.add('active'); }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach((_, id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
+  }
 </script>
 
 <!-- Cloudflare Web Analytics -->
