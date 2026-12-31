@@ -12,7 +12,7 @@ It fails (exit code 1) and lists every problem when:
 - an in-page link (``href="#id"``) points at an id that doesn't exist;
 - a local file (a relative or root-relative ``src``/``href``) doesn't exist in the repo.
   Relative paths resolve from the page's own folder, root-relative ones from the repo root,
-  and a link to a folder (``blog/``) needs that folder's ``index.html``;
+  and a link to a folder (``lab/``) needs that folder's ``index.html``;
 - an image has no ``alt`` attribute.
 
 Anything inside a ``<template>`` element is ignored: templates are drafts that the
@@ -176,8 +176,6 @@ PAGES = (
     ("404.html", False),
     ("drum-machine.html", False),
     ("lab/index.html", True),
-    ("blog/index.html", True),
-    ("blog/one-source-of-truth/index.html", True),
 )
 
 

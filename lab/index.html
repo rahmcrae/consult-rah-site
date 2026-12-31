@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lab · Consult Rah</title>
-<meta name="description" content="Creative technology projects by Rah A. McRae: browser instruments, music, live coding and data art. The playful side of Consult Rah.">
+<meta name="description" content="Creative technology projects by Rah A. McRae, starting with Beat Lab, a drum machine that runs in your browser. The playful side of Consult Rah.">
 <meta name="theme-color" content="#12141a">
 <meta name="author" content="Rah A. McRae">
 <link rel="canonical" href="https://consult-rah.com/lab/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Consult Rah">
 <meta property="og:title" content="The Lab · Consult Rah">
-<meta property="og:description" content="Browser instruments, music, live coding and data art from a creative technologist.">
+<meta property="og:description" content="Browser instruments and creative tech experiments, starting with Beat Lab.">
 <meta property="og:url" content="https://consult-rah.com/lab/">
 <meta property="og:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
 <meta property="og:image:alt" content="Consult Rah logo: an R on two amber dots, with the words Analytics engineering and Creative technology">
@@ -27,7 +27,7 @@
   "@type": "CollectionPage",
   "name": "The Lab",
   "url": "https://consult-rah.com/lab/",
-  "description": "Creative technology projects: browser instruments, music, live coding and data art.",
+  "description": "Creative technology projects, starting with Beat Lab, a browser drum machine.",
   "isPartOf": {"@type": "WebSite", "name": "Consult Rah", "url": "https://consult-rah.com/"},
   "author": {"@type": "Person", "name": "Rah A. McRae", "url": "https://consult-rah.com/"}
 }
@@ -46,7 +46,6 @@
         <li><a href="../#coaching">Coaching</a></li>
         <li><a href="../#work">Work</a></li>
         <li><a href="./" aria-current="page">Lab</a></li>
-        <li><a href="../blog/">Blog</a></li>
         <li><a class="nav-cta" href="../#contact">Book a call</a></li>
       </ul>
     </nav>
@@ -60,12 +59,12 @@
         <p class="kicker">Business in the front, party in the back</p>
         <h1>The <span class="rainbow-text">Lab</span></h1>
         <p class="lede">
-          Where the analytics engineer goes to play. Browser instruments, music with sax and bass,
-          live-coded sets and experiments that turn data into sound. Everything here runs in your browser.
+          Where the analytics engineer goes to play. It starts with a drum machine and a little keyboard,
+          and more experiments in sound and code are on the way. Everything here runs in your browser.
         </p>
         <div class="btn-row">
           <a class="btn primary" href="../drum-machine.html">Play Beat Lab</a>
-          <a class="btn" href="#projects">See all projects</a>
+          <a class="btn" href="#projects">See the projects</a>
         </div>
       </div>
 
@@ -86,18 +85,10 @@
 
   <section class="block" id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Projects</h2>
-    <p class="intro">A playful portfolio. Each card says what it is, what it's built with, and whether you can try it right now.</p>
-
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="play">Play now</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="music">Music</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="code">Live code</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="data">Data art</button>
-    </div>
+    <p class="intro">A playful portfolio that grows one experiment at a time.</p>
 
     <div class="grid" id="grid">
-      <article class="card project featured c3" data-tags="play code">
+      <article class="card project featured c3">
         <div>
           <p class="meta">Live · plays in your browser</p>
           <h3>Beat Lab</h3>
@@ -108,56 +99,15 @@
         <div class="thumb" aria-hidden="true"><div class="steps-art" id="stepsArt"></div></div>
       </article>
 
-      <article class="card project c1" data-tags="music">
-        <p class="meta">Tracks</p>
-        <h3 data-todo="Track title and link">Original tracks</h3>
-        <p>Productions in FL Studio with live saxophone and electric bass layered over the beat.</p>
-        <ul class="tags"><li>FL Studio</li><li>Saxophone</li><li>Bass</li></ul>
-        <p class="sample-note">Sample card: needs a track to embed or a link to where it's hosted.</p>
-      </article>
-
-      <article class="card project c4" data-tags="code music">
-        <p class="meta">Live coding</p>
-        <h3 data-todo="Strudel sketch link">Strudel sketches</h3>
-        <p>Patterns written as code in Strudel, the browser live-coding environment, in the algorave spirit.</p>
-        <ul class="tags"><li>Strudel</li><li>Live coding</li></ul>
-        <p class="sample-note">Sample card: needs a Strudel share link or a short recording.</p>
-      </article>
-
-      <article class="card project c2" data-tags="music">
-        <p class="meta">Hardware</p>
-        <h3 data-todo="Jam recording">Kaossilator jams</h3>
-        <p>Improvised loops on the Korg Kaossilator Pro+ and a DJ controller.</p>
-        <ul class="tags"><li>Korg Kaossilator Pro+</li><li>DJ controller</li></ul>
-        <p class="sample-note">Sample card: needs a clip or video.</p>
-      </article>
-
-      <article class="card project c5" data-tags="data code">
-        <p class="meta">Idea · data art</p>
-        <h3 data-todo="Confirm or drop this idea">Site traffic, as sound</h3>
-        <p>Daily visits to consult-rah.com, from the analytics pipeline, played back as a melody. Busy days climb the scale.</p>
-        <div class="thumb" aria-hidden="true"><svg class="wave-art" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#b980f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="0,50 20,44 40,46 60,30 80,36 100,20 120,28 140,12 160,24 180,16 200,22"/></svg></div>
-        <ul class="tags"><li>DuckDB</li><li>Web Audio</li><li>dbt</li></ul>
-        <p class="sample-note">Sample card: an idea that joins the Lab to the data work.</p>
-      </article>
     </div>
-    <p class="intro" id="emptyNote" hidden>Nothing here yet for that filter.</p>
   </section>
 
   <section class="block" aria-labelledby="front-h">
     <h2 id="front-h">Back to business</h2>
     <p class="intro">The same curiosity runs through the client work: clear models, reliable pipelines and teaching that sticks.</p>
-    <div class="mullet">
-      <div class="card c4">
-        <h3>Consulting</h3>
-        <p>Data modeling and orchestration on the stack you already run.</p>
-        <a class="btn" href="../#consulting">View services</a>
-      </div>
-      <div class="card c2">
-        <h3>Writing</h3>
-        <p>Notes on analytics engineering, careers in data and creative tech.</p>
-        <a class="btn" href="../blog/">Read the blog</a>
-      </div>
+    <div class="btn-row">
+      <a class="btn primary" href="../#contact">Book an intro call</a>
+      <a class="btn" href="../#consulting">View services</a>
     </div>
   </section>
 </main>
@@ -168,8 +118,6 @@
     <ul>
       <li><a href="../">Home</a></li>
       <li><a href="./">Lab</a></li>
-      <li><a href="../blog/">Blog</a></li>
-      <li><a href="../blog/feed.xml">RSS</a></li>
     </ul>
   </div>
 </footer>
@@ -203,22 +151,6 @@
   const on = [0,4,8,12, 18,22,26,30, 33,35,37,39,41,43,45,47, 52,55,58,62];
   document.getElementById('stepsArt').innerHTML =
     Array.from({length: 64}, (_, i) => `<i class="${on.includes(i) ? 'on' : ''}"></i>`).join('');
-
-  // Filters: show cards whose data-tags include the chosen tag.
-  const chips = [...document.querySelectorAll('.chip')];
-  const cards = [...document.querySelectorAll('#grid .project')];
-  const empty = document.getElementById('emptyNote');
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    let shown = 0;
-    cards.forEach((card) => {
-      const hit = f === 'all' || card.dataset.tags.split(' ').includes(f);
-      card.hidden = !hit;
-      shown += hit;
-    });
-    empty.hidden = shown > 0;
-  }));
 }
 </script>
 
