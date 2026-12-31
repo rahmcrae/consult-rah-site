@@ -243,6 +243,7 @@
   .level{ font-size:.85rem; color:var(--text-faint); margin:0 0 6px; }
 
   /* About */
+  .about .previously{ margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-family:var(--mono); font-size:.92rem; color:var(--text-faint); letter-spacing:.01em; }
   .about p{ max-width:70ch; color:var(--text-dim); }
 
   /* Contact */
@@ -329,6 +330,7 @@
     .offer, .role, .exp-item, .project, .side-card, .stat, .contact-card, .how{ background:#fff; border-color:#ccc; break-inside:avoid; }
     .hero-split{ grid-template-columns:1fr; }
     [data-todo]{ outline:none; }
+    .about .previously{ color:#444; border-color:#ccc; }
     .rainbow-name{ background:none !important; color:#111 !important; }
     .site-header::after, .hero-split::before{ display:none; }
     .js-reveal .reveal{ opacity:1; transform:none; }
@@ -394,7 +396,7 @@
   <dl class="stats-row" aria-label="At a glance">
     <div class="stat c1"><dt>years in data</dt><dd>9+</dd></div>
     <div class="stat c2"><dt>years in analytics engineering</dt><dd>5+</dd></div>
-    <div class="stat c3"><dt>years teaching data analytics</dt><dd>3+</dd></div>
+    <div class="stat c3"><dt>years teaching and coaching in data</dt><dd>4</dd></div>
     <div class="stat c4"><dt>daily active users supported</dt><dd>12M+</dd></div>
   </dl>
 
@@ -457,7 +459,7 @@
       <ol>
         <li>Introductory call to confirm goals and fit.</li>
         <li>Written proposal with scope, timeline and fees.</li>
-        <li>Delivery runs alongside my full-time role, primarily asynchronous with scheduled working sessions.</li>
+        <li>Delivery is primarily asynchronous, with scheduled working sessions.</li>
       </ol>
     </div>
   </section>
@@ -494,8 +496,8 @@
   <section class="block" id="coaching" aria-labelledby="coaching-h">
     <div class="section-head"><span class="section-num c3" aria-hidden="true">02</span><h2 id="coaching-h">Career coaching</h2></div>
     <p class="section-intro">
-      For career changers entering data and analysts preparing for their next role, drawing on three years
-      teaching data analytics and coaching cohorts at COOP.
+      For career changers entering data and analysts preparing for their next role, drawing on four years
+      teaching data analytics and coaching fellows at COOP Careers.
     </p>
 
     <div class="offer-grid">
@@ -529,28 +531,33 @@
         <ul class="role-list">
           <li class="role c1">
             <h3>Fetch · Senior Analytics Engineer</h3>
-            <p class="meta">Aug 2020 to now · NYC metro, remote</p>
+            <p class="meta">Aug 2020 to now, from Data Analyst to Senior Analytics Engineer · NYC metro, remote</p>
             <p>Lead data modeling and orchestration for a platform with 12M+ daily active users; reduced batch processing costs by $300 a day.</p>
           </li>
           <li class="role c2">
-            <h3>COOP · Senior Data Analytics Instructor and Executive Career Coach</h3>
-            <p class="meta">2018 to 2021 · New York</p>
+            <h3>COOP Careers · Instructor to Executive Coach, Data Analytics</h3>
+            <p class="meta">Jan 2018 to Dec 2021 · New York</p>
             <p>Taught SQL, Excel, Tableau, Power BI and Python to career changers; designed curriculum and led coaching across cohorts.</p>
           </li>
           <li class="role c3">
-            <h3>MediaCom · Senior Analyst, Business Science and Analytics</h3>
+            <h3>MediaCom · Senior Analyst</h3>
             <p class="meta">Mar 2019 to Aug 2020 · New York</p>
-            <p>Built multi-channel data pipelines and automated reporting for the MARS account.</p>
+            <p>Built multi-channel data pipelines and automated reporting for a global consumer brand portfolio.</p>
           </li>
           <li class="role c4">
-            <h3>Microsoft Advertising · Account Strategist (contractor)</h3>
+            <h3>Microsoft · Strategist, Microsoft Search Advertising (contract)</h3>
             <p class="meta">Apr 2018 to Mar 2019 · New York</p>
             <p>Built Power BI dashboards for sales pitches; the team beat its Q1 2019 revenue quota.</p>
           </li>
           <li class="role c5">
             <h3>Havas · Analyst, Marketing Science and Data Consulting</h3>
             <p class="meta">Aug 2017 to Apr 2018 · New York</p>
-            <p>Marketing science and data consulting for the LVMH account.</p>
+            <p>Marketing science and data consulting for a global luxury group.</p>
+          </li>
+          <li class="role c1">
+            <h3>Mindshare · Analyst, Marketing Science and Data Analytics (internship)</h3>
+            <p class="meta">Jun 2017 to Aug 2017 · New York</p>
+            <p>Marketing science and data analytics for global automotive, banking and luxury brands.</p>
           </li>
         </ul>
 
@@ -558,7 +565,7 @@
           <summary>Show full experience</summary>
           <div class="exp-item c1">
             <h4>Fetch</h4>
-            <span class="exp-meta">Senior Analytics Engineer · Aug 2020 to now · NYC metro, remote</span>
+            <span class="exp-meta">Senior Analytics Engineer (Jul 2023 to now) · Analytics Engineer (Oct 2022 to Jul 2023) · Junior Analytics Engineer (Oct 2021 to Oct 2022) · Data Analyst (Aug 2020 to Oct 2021) · NYC metro, remote</span>
             <p class="exp-blurb">"America's Rewards App": users earn points shopping, scanning receipts and playing games across 600+ brands, redeemable for gift cards.</p>
             <ul>
               <li>Progressed from Data Analyst to Senior Analytics Engineer. Own dbt and Snowflake data modeling and Airflow orchestration for a platform serving 12M+ daily active users, plus real-time pipelines on Kafka and Apache Flink for low-latency event streaming.</li>
@@ -567,26 +574,27 @@
             </ul>
           </div>
           <div class="exp-item c2">
-            <h4>COOP</h4>
-            <span class="exp-meta">Senior Data Analytics Instructor and Executive Career Coach · 2018 to 2021 · New York</span>
-            <p class="exp-blurb">A nonprofit fellowship equipping first-generation and low-income college grads with the skills and connections for careers in data, marketing and finance.</p>
+            <h4>COOP Careers</h4>
+            <span class="exp-meta">Executive Coach, Data Analytics (Jan 2021 to Dec 2021) · Account Manager (Sep 2020 to Dec 2020) · Senior Instructor, Data Analytics and Visualization (Aug 2019 to Aug 2020) · Instructor, Data Analytics (Jan 2018 to Jul 2019) · New York</span>
+            <p class="exp-blurb">A fellowship that helps underemployed first-generation college graduates build peer networks, with tracks in data analytics, digital marketing and financial services.</p>
             <ul>
-              <li>Taught SQL, Excel, Tableau, Power BI and Python to career changers moving into data analytics. Instructor, then Senior Instructor, then Executive Coach.</li>
+              <li>Taught SQL, Excel, Tableau, Power BI and Python to fellows moving into data analytics, then coached later cohorts as Executive Coach.</li>
+              <li>Managed the MainStreet Online Powered by Google project as Account Manager.</li>
               <li>Designed curriculum. Led career coaching and project management across multiple cohorts.</li>
             </ul>
           </div>
           <div class="exp-item c3">
             <h4>MediaCom</h4>
-            <span class="exp-meta">Senior Analyst, Business Science and Analytics · Mar 2019 to Aug 2020 · New York</span>
+            <span class="exp-meta">Senior Analyst · Mar 2019 to Aug 2020 · New York</span>
             <p class="exp-blurb">A global media agency under WPP/GroupM (since merged into EssenceMediacom), managing ad buying and marketing science for global brands.</p>
             <ul>
-              <li>Engineered end-to-end data pipelines integrating multi-channel sources (display, online video, search, e-commerce, social and programmatic) for the MARS account (Temptations, IAMS, Sheba).</li>
+              <li>Engineered end-to-end data pipelines integrating multi-channel sources (display, online video, search, e-commerce, social and programmatic) for a global consumer brand portfolio.</li>
               <li>Automated reporting and analysis workflows with Alteryx, Microsoft SQL Server and Tableau, turning insights into campaign optimization recommendations across channels.</li>
             </ul>
           </div>
           <div class="exp-item c4">
-            <h4>Microsoft Advertising</h4>
-            <span class="exp-meta">Account Strategist (Contractor) · Apr 2018 to Mar 2019 · New York</span>
+            <h4>Microsoft</h4>
+            <span class="exp-meta">Strategist, Microsoft Search Advertising (contract) · Apr 2018 to Mar 2019 · New York</span>
             <p class="exp-blurb">Microsoft's digital advertising platform: search, display and video ads across the Microsoft Advertising Network (formerly Bing Ads).</p>
             <ul>
               <li>Built interactive dashboards (DAX, Azure, Power BI) that powered sales pitches and improved client engagement across pharma, retail, banking and auto verticals.</li>
@@ -598,7 +606,14 @@
             <span class="exp-meta">Analyst, Marketing Science and Data Consulting · Aug 2017 to Apr 2018 · New York</span>
             <p class="exp-blurb">A global communications and marketing services group, spanning creative, media and data consulting for brands worldwide.</p>
             <ul>
-              <li>Supported the LVMH account (BVLGARI, Moët &amp; Chandon, Veuve Clicquot, Celine, Loewe, Marc Jacobs, Kenzo) on marketing science and data consulting engagements.</li>
+              <li>Supported a global luxury group's portfolio of brands on marketing science and data consulting engagements.</li>
+            </ul>
+          </div>
+          <div class="exp-item c1">
+            <h4>Mindshare</h4>
+            <span class="exp-meta">Analyst, Marketing Science and Data Analytics (internship) · Jun 2017 to Aug 2017 · New York</span>
+            <ul>
+              <li>Marketing science and data analytics for global automotive, banking and luxury brands.</li>
             </ul>
           </div>
         </details>
@@ -656,14 +671,22 @@
   <section class="block about" id="about" aria-labelledby="about-h">
     <div class="section-head"><span class="section-num c5" aria-hidden="true">04</span><h2 id="about-h">About</h2></div>
     <p>
-      I'm a Senior Analytics Engineer at Fetch and the founder of Consult Rah. Before that, I spent several
-      years as a Senior Data Analytics Instructor and Executive Career Coach at COOP. I hold a B.Sc. in Finance
-      and International Business from Binghamton University.
+      I'm a senior analytics engineer and the founder of Consult Rah. I came up through digital advertising,
+      working in marketing science, BI development and data pipelines at Mindshare, Havas, Microsoft and
+      MediaCom for global brands and Fortune 500 companies, before moving into analytics engineering.
+    </p>
+    <p>
+      I also spent four years at COOP Careers, a fellowship that helps underemployed first-generation college
+      graduates build peer networks and careers in data, digital marketing and financial services. I started
+      there as a Data Analytics Instructor and finished as Executive Coach. I hold a B.Sc. in Finance and
+      International Business from Binghamton University.
     </p>
     <p>
       I'm a Brooklyn native from a family of educators, and I bring that same focus on clarity and
-      collaboration to every engagement. Outside of client work, I build creative technology projects.
+      collaboration to every engagement. Outside of client work, you'll find me building creative tech
+      projects, exploring new places, getting outdoors, and spending time with my beloved family and pets.
     </p>
+    <p class="previously">Previously at Mindshare, Havas, Microsoft and MediaCom</p>
   </section>
 
   <!--
