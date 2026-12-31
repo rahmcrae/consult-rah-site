@@ -174,6 +174,7 @@ def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> lis
 PAGES = (
     ("index.html", True),
     ("404.html", False),
+    ("drum-machine.html", False),
     ("lab/index.html", True),
     ("blog/index.html", True),
     ("blog/one-source-of-truth/index.html", True),
