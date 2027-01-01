@@ -176,6 +176,7 @@ PAGES = (
     ("404.html", False),
     ("drum-machine.html", False),
     ("lab/index.html", True),
+    ("work/site-analytics/index.html", True),
 )
 
 
