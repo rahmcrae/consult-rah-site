@@ -32,7 +32,7 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "index.html").write_text(page('<a href="#top">x</a><div id="top"></div><img src="/assets/logo.svg" alt="Logo"/>'))
     (tmp_path / "404.html").write_text("<html><head><title>Not found</title></head><body><a href='/'>Home</a></body></html>")
     (tmp_path / "drum-machine.html").write_text("<html><head><title>Beat Lab</title></head><body><a href='/'>Consult Rah</a></body></html>")
-    for sub, up in (("lab", "../"), ("lab/beat", "../../")):
+    for sub, up in (("lab", "../"), ("lab/beat", "../../"), ("work/site-analytics", "../../")):
         (tmp_path / sub).mkdir(parents=True, exist_ok=True)
         (tmp_path / sub / "index.html").write_text(page(f'<a href="{up}">Home</a><img src="{up}assets/logo.svg" alt="Logo">'))
     return tmp_path
