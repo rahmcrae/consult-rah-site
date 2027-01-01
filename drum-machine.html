@@ -7,6 +7,7 @@
 <meta name="description" content="A playful, browser-based drum machine. Build a beat, press play, and make some noise.">
 <link rel="icon" href="data:,">
 <title>Beat Lab — Browser Drum Machine</title>
+<meta name="lab-events" content="https://consult-rah-lab-events.consult-rah-ny.workers.dev/">
 <style>
   :root {
     color-scheme: dark;
@@ -247,7 +248,7 @@
     </div>
   </section>
   <footer class="footer"><span>6 voices · 16 steps · infinite possibilities</span><span>Turn your sound on. You know you want to.</span></footer>
-  <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Clips you choose to send go to Rah and are only shown after review. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
+  <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Clips you choose to send go to Rah and are only shown after review. Beat Lab also counts which sounds and controls get used, anonymously and without cookies. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
 </main>
 <script>
 (() => {
@@ -589,6 +590,15 @@
     });
   });
 })();
+</script>
+<script type="module">
+  // Anonymous usage counting: off until the meta tag above holds the Worker address, and never for
+  // browsers that ask not to be tracked. See tools/lab-events/SETUP.md.
+  const url = document.querySelector('meta[name="lab-events"]')?.content.trim();
+  const nav = navigator;
+  if (url && !(nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.doNotTrack === "yes")) {
+    import("/lab/studio/events.js").then((m) => m.start(url, "beat-lab")).catch(() => {});
+  }
 </script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5feac14b8f014d3696b04e6bf5e19484"}'></script>
