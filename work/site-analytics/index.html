@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: site analytics for $0 a month · Consult Rah</title>
+<meta name="description" content="How I built cookie-free website analytics with a daily data pipeline, a warehouse and a dashboard for $0 a month in tool costs, using Cloudflare Web Analytics, dlt, DuckDB on MotherDuck, dbt and GitHub Actions.">
+<meta name="theme-color" content="#12141a">
+<meta name="author" content="Rah A. McRae">
+<link rel="canonical" href="https://consult-rah.com/work/site-analytics/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Consult Rah">
+<meta property="og:title" content="Case study: site analytics for $0 a month">
+<meta property="og:description" content="Cookie-free analytics, a daily pipeline into my own warehouse, tested models and a dashboard, with no monthly bill.">
+<meta property="og:url" content="https://consult-rah.com/work/site-analytics/">
+<meta property="og:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
+<meta property="og:image:alt" content="Consult Rah logo: an R on two amber dots, with the words Analytics engineering and Creative technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Site analytics for $0 a month: a modern data pipeline for a small business",
+  "url": "https://consult-rah.com/work/site-analytics/",
+  "datePublished": "2027-01-01",
+  "description": "Cookie-free website analytics loaded daily into a DuckDB warehouse, modeled with dbt and shown on a dashboard, for $0 a month in tool costs.",
+  "author": {"@type": "Person", "name": "Rah A. McRae", "url": "https://consult-rah.com/"},
+  "isPartOf": {"@type": "WebSite", "name": "Consult Rah", "url": "https://consult-rah.com/"}
+}
+</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:8px;}
+  .glance .card{padding:18px;}
+  .glance .big{font:700 clamp(1.8rem,4vw,2.4rem)/1.05 var(--display); color:var(--c,var(--text)); margin:0 0 6px;}
+  .glance p{margin:0; color:var(--text-dim); font-size:.95rem;}
+  .story{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
+  .story .card h3{margin:0 0 10px; font-size:1.15rem;}
+  .story .card p, .story .card li{color:var(--text-dim); font-size:.97rem;}
+  .story .card p{margin:0 0 10px;} .story .card ul{margin:0; padding-left:18px;} .story .card li{margin-bottom:6px;}
+  .flow{list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:step;}
+  .flow li{display:grid; grid-template-columns:2.4rem minmax(0,11rem) minmax(0,1fr); gap:12px 16px; align-items:start;
+    background:var(--bg-raised); border:1px solid var(--border); border-left:3px solid var(--c); border-radius:10px; padding:14px 16px;}
+  .flow li::before{counter-increment:step; content:counter(step); font:700 1.1rem/1.6 var(--mono); color:var(--c);}
+  .flow b{font-family:var(--display); font-weight:600; color:var(--text);}
+  .flow .tool{display:block; font:12.5px var(--mono); color:var(--text-faint); margin-top:2px;}
+  .flow p{margin:0; color:var(--text-dim); font-size:.96rem;}
+  .checks{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px 24px; margin:0; padding:0; list-style:none;}
+  .checks li{padding-left:26px; position:relative; color:var(--text-dim);}
+  .checks li::before{content:""; position:absolute; left:2px; top:.55em; width:10px; height:10px; border-radius:3px; background:var(--c,var(--r3));}
+  .checks b{color:var(--text); font-weight:600;}
+  .fine{color:var(--text-faint); font-size:.9rem; max-width:70ch; margin:16px 0 0;}
+  @media (max-width:640px){ .flow li{grid-template-columns:2rem minmax(0,1fr);} .flow li p{grid-column:2;} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../../" aria-label="Consult Rah home"><img src="../../assets/logo-horizontal-dark.svg" alt="Consult Rah" width="254" height="72"></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../#consulting">Consulting</a></li>
+        <li><a href="../../#coaching">Coaching</a></li>
+        <li><a href="../../#work" aria-current="page">Work</a></li>
+        <li><a href="../../lab/">Lab</a></li>
+        <li><a class="nav-cta" href="../../#contact">Book a call</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <p class="kicker">Case study · my own business, built in January 2027</p>
+    <h1>Site analytics for <span class="rainbow-text">$0 a month</span></h1>
+    <p class="lede">
+      I wanted to know who visits consult-rah.com and where they come from, without cookies, without a
+      monthly bill and without handing my history to a vendor. So I built the same kind of modern data
+      stack I build for clients, sized for a one-person business.
+    </p>
+    <div class="btn-row">
+      <a class="btn primary" href="../../#contact">Book a Data Strategy Session</a>
+      <a class="btn" href="#how">See how it works</a>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="glance-h">
+    <h2 id="glance-h">At a glance</h2>
+    <div class="glance">
+      <div class="card c3"><p class="big">$0</p><p>a month in tool costs, on free plans with no card on file</p></div>
+      <div class="card c2"><p class="big">0 cookies</p><p>visits are counted without cookies or tracking people across sites</p></div>
+      <div class="card c4"><p class="big">Daily</p><p>a scheduled job copies, tests and models new data every morning</p></div>
+      <div class="card c5"><p class="big">Mine</p><p>history stays in my own warehouse after the analytics tool drops it</p></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="story-h">
+    <h2 id="story-h">The problem, the build and the result</h2>
+    <div class="story">
+      <article class="card c1">
+        <h3>The problem</h3>
+        <p>Most small sites pick one of two options: a big free analytics tool that sets cookies and keeps the
+          data on its terms, or a privacy-friendly tool with a monthly fee. Either way the numbers live in
+          someone else's dashboard, and some tools keep only a few months of history.</p>
+      </article>
+      <article class="card c4">
+        <h3>What I built</h3>
+        <ul>
+          <li>Cookie-free page tracking with one script tag on the site.</li>
+          <li>A daily pipeline that copies the numbers into my own warehouse and never double-counts a day.</li>
+          <li>Tested data models that turn raw counts into visits by day, channel, page, device and country.</li>
+          <li>A one-page dashboard rebuilt after every load, plus a monthly backup copy of the raw data.</li>
+        </ul>
+      </article>
+      <article class="card c3">
+        <h3>The result</h3>
+        <p>Every morning I have a fresh, trustworthy view of traffic, with history that keeps growing. It cost
+          nothing to run, and the same setup works for any small business site, shop or course page.</p>
+        <p>Adding Google Search, YouTube or sales exports later is a switch, not a rebuild.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p class="intro">Five steps, each on a free plan, each chosen so a small business could run it without a data team.</p>
+    <ol class="flow">
+      <li class="c1"><div><b>Count visits</b><span class="tool">Cloudflare Web Analytics</span></div>
+        <p>A small script counts page views and visits with no cookies and no personal data, and filters out bots.</p></li>
+      <li class="c2"><div><b>Copy them daily</b><span class="tool">Python + dlt</span></div>
+        <p>Each morning the pipeline re-reads the last three days and merges them in, so late numbers get corrected and a re-run never duplicates anything. The first run pulled in every day the tool still held.</p></li>
+      <li class="c3"><div><b>Store them</b><span class="tool">DuckDB on MotherDuck</span></div>
+        <p>A fast, hosted analytics database on a free plan. The same code also runs on a single file on a laptop.</p></li>
+      <li class="c4"><div><b>Model and test</b><span class="tool">dbt</span></div>
+        <p>SQL models label each visit as direct, search, social or referral, fill quiet days with zeros, and run checks for duplicates, missing values and stale data before anything reaches the dashboard.</p></li>
+      <li class="c5"><div><b>Run and show</b><span class="tool">GitHub Actions</span></div>
+        <p>A scheduled job runs the whole chain in about two minutes, builds the dashboard and saves a monthly backup. It uses a read-only key and keeps every secret out of the code.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="practice-h">
+    <h2 id="practice-h">The engineering habits behind it</h2>
+    <p class="intro">The same standards I bring to client work, at small-business scale.</p>
+    <ul class="checks">
+      <li class="c1"><b>Safe to re-run.</b> Loads merge on a key, so a retry or a backfill can't double-count.</li>
+      <li class="c2"><b>Tested before it's trusted.</b> Automated tests and data checks run on every change and every load.</li>
+      <li class="c3"><b>Least access.</b> The pipeline's key can only read analytics, and secrets live in the platform, not the code.</li>
+      <li class="c4"><b>Built to grow.</b> New sources plug in behind switches, and the dashboard table keeps the same shape.</li>
+      <li class="c5"><b>Checked on real data.</b> The pipeline's queries were run against the live site before the first scheduled run.</li>
+      <li class="c1"><b>Documented.</b> A setup guide takes a new owner from zero to running in about twenty minutes.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="you-h">
+    <h2 id="you-h">Want this for your business?</h2>
+    <p class="intro">
+      I can set up the same stack for your site or shop, or review the analytics you already have. A Data Strategy
+      Session is the easiest place to start, and I'm happy to walk you through this build on a call.
+    </p>
+    <div class="btn-row">
+      <a class="btn primary" href="../../#contact">Book an intro call</a>
+      <a class="btn" href="../../#consulting">View services</a>
+    </div>
+    <p class="fine">Tool costs are for this site's size on the providers' free plans as of January 2027; a busier site
+      may need a paid tier. Domain registration is separate. The code lives in a private repository.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="privacy">Privacy: this site counts visits with Cloudflare Web Analytics, which uses no cookies and collects no personal information. Questions? <a href="mailto:consultrah@duck.com">consultrah@duck.com</a></p>
+    <ul>
+      <li><a href="../../">Home</a></li>
+      <li><a href="../../#work">Work</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5feac14b8f014d3696b04e6bf5e19484"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
