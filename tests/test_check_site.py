@@ -31,10 +31,15 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "assets" / "logo.svg").write_text("<svg/>")
     (tmp_path / "index.html").write_text(page('<a href="#top">x</a><div id="top"></div><img src="/assets/logo.svg" alt="Logo"/>'))
     (tmp_path / "404.html").write_text("<html><head><title>Not found</title></head><body><a href='/'>Home</a></body></html>")
-    (tmp_path / "drum-machine.html").write_text("<html><head><title>Beat Lab</title></head><body><a href='/'>Consult Rah</a></body></html>")
+    (tmp_path / "drum-machine.html").write_text(page("<a href='/'>Consult Rah</a>", GOOD_HEAD.replace("consult-rah.com/", "consult-rah.com/drum-machine.html")))
     for sub, up in (("lab", "../"), ("lab/beat", "../../"), ("work/site-analytics", "../../")):
         (tmp_path / sub).mkdir(parents=True, exist_ok=True)
-        (tmp_path / sub / "index.html").write_text(page(f'<a href="{up}">Home</a><img src="{up}assets/logo.svg" alt="Logo">'))
+        head = GOOD_HEAD.replace("consult-rah.com/", f"consult-rah.com/{sub}/")
+        (tmp_path / sub / "index.html").write_text(page(f'<a href="{up}">Home</a><img src="{up}assets/logo.svg" alt="Logo">', head))
+    locs = ["", "drum-machine.html", "lab/", "work/site-analytics/"]
+    (tmp_path / "sitemap.xml").write_text(
+        "<urlset>" + "".join(f"<url><loc>https://consult-rah.com/{loc}</loc></url>" for loc in locs) + "</urlset>"
+    )
     return tmp_path
 
 
@@ -136,3 +141,26 @@ def test_real_repo_pages_parse() -> None:
     problems = check_site.run(root)
     allowed = ("placeholder", "#todo-")
     assert all(any(a in p for a in allowed) for p in problems), problems
+
+
+def test_sitemap_must_list_every_page(site: Path) -> None:
+    sitemap = site / "sitemap.xml"
+    sitemap.write_text(sitemap.read_text().replace("<url><loc>https://consult-rah.com/lab/</loc></url>", ""))
+    problems = check_site.run(site)
+    assert problems == ["sitemap.xml: lab/index.html (https://consult-rah.com/lab/) is not listed"]
+
+
+def test_sitemap_entries_need_files_and_the_site_origin(site: Path) -> None:
+    sitemap = site / "sitemap.xml"
+    sitemap.write_text(sitemap.read_text().replace(
+        "</urlset>",
+        "<url><loc>https://consult-rah.com/gone/</loc></url><url><loc>https://example.com/</loc></url></urlset>",
+    ))
+    problems = check_site.run(site)
+    assert "sitemap.xml: no file for https://consult-rah.com/gone/" in problems
+    assert "sitemap.xml: address outside the site: https://example.com/" in problems
+
+
+def test_missing_sitemap(site: Path) -> None:
+    (site / "sitemap.xml").unlink()
+    assert check_site.run(site) == ["sitemap.xml: file not found"]
