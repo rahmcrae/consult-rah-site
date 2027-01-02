@@ -7,3 +7,12 @@ __pycache__/
 .pytest_cache/
 .private/
 index-draft.html
+
+# Secrets: local env files and Wrangler's local secrets file
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Coverage report written by CI
+coverage.xml
