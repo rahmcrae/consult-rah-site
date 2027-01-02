@@ -13,7 +13,10 @@ It fails (exit code 1) and lists every problem when:
 - a local file (a relative or root-relative ``src``/``href``) doesn't exist in the repo.
   Relative paths resolve from the page's own folder, root-relative ones from the repo root,
   and a link to a folder (``lab/``) needs that folder's ``index.html``;
-- an image has no ``alt`` attribute.
+- an image has no ``alt`` attribute;
+- ``sitemap.xml`` is missing a page's canonical address, or lists an address with no
+  matching file (search engines find new pages through the sitemap, so a page left out
+  is slower to show up in search).
 
 Anything inside a ``<template>`` element is ignored: templates are drafts that the
 browser never shows (the proof and resources sections live there until they're ready).
@@ -174,20 +177,46 @@ def check_page(path: Path, repo_root: Path, *, require_head: bool = True) -> lis
 PAGES = (
     ("index.html", True),
     ("404.html", False),
-    ("drum-machine.html", False),
+    ("drum-machine.html", True),
     ("lab/index.html", True),
     ("work/site-analytics/index.html", True),
 )
 
 
+SITE_ORIGIN = "https://consult-rah.com"
+LOC_RE = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
+
+
+def check_sitemap(repo_root: Path, canonicals: dict[str, str]) -> list[str]:
+    """Every indexable page's canonical address is in sitemap.xml, and every address
+    in sitemap.xml is a file in the repo. ``canonicals`` maps page name to canonical URL."""
+    sitemap = repo_root / "sitemap.xml"
+    if not sitemap.is_file():
+        return ["sitemap.xml: file not found"]
+    locs = LOC_RE.findall(sitemap.read_text(encoding="utf-8"))
+    problems = [f"sitemap.xml: {name} ({url}) is not listed" for name, url in canonicals.items() if url not in locs]
+    for loc in locs:
+        if not loc.startswith(SITE_ORIGIN + "/"):
+            problems.append(f"sitemap.xml: address outside the site: {loc}")
+        elif not resolve_ref(loc[len(SITE_ORIGIN):], repo_root / "sitemap.xml", repo_root).is_file():
+            problems.append(f"sitemap.xml: no file for {loc}")
+    return problems
+
+
 def run(repo_root: Path) -> list[str]:
     problems: list[str] = []
+    canonicals: dict[str, str] = {}
     for page, require_head in PAGES:
         path = repo_root / page
         if not path.is_file():
             problems.append(f"{page}: file not found")
             continue
         problems += check_page(path, repo_root, require_head=require_head)
+        if require_head:
+            canonical = scan_html(path.read_text(encoding="utf-8")).link_rels.get("canonical")
+            if canonical:
+                canonicals[page] = canonical
+    problems += check_sitemap(repo_root, canonicals)
     return problems
 
 

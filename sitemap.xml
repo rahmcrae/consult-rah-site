@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://consult-rah.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://consult-rah.com/work/site-analytics/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://consult-rah.com/lab/</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://consult-rah.com/work/site-analytics/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://consult-rah.com/drum-machine.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

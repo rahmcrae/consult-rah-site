@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consult Rah · Data modeling and orchestration consulting</title>
-<meta name="description" content="Rah A. McRae designs data models, metrics and orchestrated pipelines for data teams on any stack, and coaches professionals moving into data careers. New York, working remotely.">
+<title>Consult Rah · Analytics engineering consulting by Rah McRae</title>
+<meta name="description" content="Consult Rah is the analytics engineering consultancy of Rah A. McRae: data models, metrics and orchestrated pipelines for data teams on any stack, plus career coaching for data professionals. New York, working remotely.">
 <meta name="theme-color" content="#12141a">
 <meta name="author" content="Rah A. McRae">
 <link rel="canonical" href="https://consult-rah.com/">
@@ -18,9 +18,10 @@
 <!-- Open Graph and link previews -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Consult Rah">
-<meta property="og:title" content="Consult Rah · Data modeling and orchestration consulting">
+<meta property="og:title" content="Consult Rah · Analytics engineering consulting by Rah McRae">
 <meta property="og:description" content="Data models and pipelines your business can rely on, on any stack. Plus career coaching for data professionals.">
 <meta property="og:url" content="https://consult-rah.com/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,25 +29,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://consult-rah.com/assets/og-image-1200x630.png">
 
-<!-- Structured data: only facts already stated on this page -->
+<!-- Structured data: only facts already stated on this page.
+     WebSite tells search engines the site's name (and the spellings people may type);
+     ProfessionalService is the business; Person is Rah. The @id links tie the three together. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Consult Rah",
-  "url": "https://consult-rah.com/",
-  "logo": "https://consult-rah.com/assets/icon-512.png",
-  "image": "https://consult-rah.com/assets/og-image-1200x630.png",
-  "description": "Platform-agnostic analytics engineering consulting: data modeling, metrics and pipeline orchestration, plus data career coaching.",
-  "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"},
-  "founder": {
-    "@type": "Person",
-    "name": "Rah A. McRae",
-    "jobTitle": "Senior Analytics Engineer",
-    "alumniOf": "Binghamton University School of Management",
-    "sameAs": ["https://www.linkedin.com/in/ramcrae/", "https://github.com/rahmcrae"]
-  },
-  "knowsAbout": ["Analytics engineering", "Data modeling", "Data orchestration", "Metrics layers", "Data quality", "Career coaching"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://consult-rah.com/#website",
+      "name": "Consult Rah",
+      "alternateName": ["ConsultRah", "Consult-Rah", "consult-rah.com"],
+      "url": "https://consult-rah.com/",
+      "inLanguage": "en-US",
+      "publisher": {"@id": "https://consult-rah.com/#business"}
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://consult-rah.com/#business",
+      "name": "Consult Rah",
+      "alternateName": ["ConsultRah", "Consult-Rah"],
+      "url": "https://consult-rah.com/",
+      "logo": "https://consult-rah.com/assets/icon-512.png",
+      "image": "https://consult-rah.com/assets/og-image-1200x630.png",
+      "description": "Platform-agnostic analytics engineering consulting: data modeling, metrics and pipeline orchestration, plus data career coaching.",
+      "email": "consultrah@duck.com",
+      "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"},
+      "founder": {"@id": "https://consult-rah.com/#rah"},
+      "knowsAbout": ["Analytics engineering", "Data modeling", "Data orchestration", "Metrics layers", "Data quality", "Career coaching"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://consult-rah.com/#rah",
+      "name": "Rah A. McRae",
+      "alternateName": "Rah McRae",
+      "url": "https://consult-rah.com/",
+      "jobTitle": "Senior Analytics Engineer",
+      "worksFor": {"@id": "https://consult-rah.com/#business"},
+      "alumniOf": "Binghamton University School of Management",
+      "sameAs": ["https://www.linkedin.com/in/ramcrae/", "https://github.com/rahmcrae"]
+    }
+  ]
 }
 </script>
 
